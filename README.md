@@ -1,42 +1,97 @@
-# Sextant
+# Sextant · AI Financial Research Laboratory
 
-Sextant is a local-first workspace for financial research. Explore an asset, run an AI-assisted analysis, inspect supporting evidence, and compare a probabilistic price forecast with simple baselines. Sextant descends from Funny Oracle and keeps its focus on research and education. [Architecture](docs/design/ARCHITECTURE.md), [Funny Oracle](https://github.com/Dollar-P/funny-oracle).
+**A local-first workspace for studying markets, testing investment hypotheses, and evaluating AI forecasts.**
 
-- **Home** shows market prices, recent reports, and your watchlist. Choose a ticker in **Analyze a ticker** to open its setup directly. Use **Explore** or **Ctrl+K** (**⌘K** on Mac) to find a ticker from anywhere.
-- **AI Analysis** opens the horizon and profile controls as soon as you select an asset. The scripted demo has no model charge. Managed Local and Gemini runs require approval on the individual preview.
-- **Reports** lets you find saved research by ticker. Open a report to read the executive summary, forecast distribution, bull and bear cases, risks, and sources.
-- **Research Lab** filters reports and jobs, compares experiment configurations, and links to **Evaluation** for saved outcomes, baselines and descriptive ablations. **Plugins** lists registered tools, pipelines, model pricing and the prompt editor.
-- **Settings** lets you choose Light, Dark or System and switch between Standard and Research mode. Standard starts with plain-language views and Research brings detailed controls forward. Both use the same engine and ledger.
+Explore stocks, crypto, and gold futures. Run a committee of AI analysts on market evidence, then inspect the debate, the source snapshots, and a probabilistic price forecast alongside quantitative baselines. When an actual outcome is available, use the Research Lab to compare how the forecasts did.
 
-## Install on Windows
+[Quick start](#quick-start) · [Research workflow](#research-workflow) · [How it works](#how-it-works) · [Documentation](#documentation)
 
-Use Python **3.11 or newer**. The checked frontend lockfile uses Vite's Node requirement of **20.19+ on Node 20, or 22.12+**. The release checkpoint used Python 3.13 and Node 22.14. Google Chrome is required for the browser smoke tests. From the repository root in PowerShell:
+![Sextant dashboard with market prices, saved reports, and a watchlist](docs/presentation/screenshots/overview/dashboard.png)
+
+*The Sextant dashboard in the offline demo, using recorded market data.*
+
+## Quick start
+
+Install **Python 3.11+** and **Node.js 20.19+ on Node 20, or 22.12 and later**. The offline demo uses recorded data and a scripted model, so you can try the workspace without API keys.
+
+From PowerShell:
 
 ```powershell
+git clone https://github.com/Dollar-P/Sextant-AI-Financial-Research-Laboratory.git
+cd Sextant-AI-Financial-Research-Laboratory
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev,api]"
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-Push-Location web
-npm.cmd ci
-npm.cmd run build
-Pop-Location
+npm.cmd --prefix web ci
+npm.cmd --prefix web run build
+.venv\Scripts\python.exe scripts\ui_smoke.py --serve --port 8000
 ```
 
-Keep credentials and host settings in the ignored `.env`. Existing environment variables take precedence. The default database is `data/sextant.db`. Set `SEXTANT_DB` to use a separate research, demo or test database. Relative database paths resolve from the repository root. To work with a copy of an existing database, use `scripts/copy_dev_db.py`, which opens the source read-only. [Environment template](.env.example), [Project dependencies](pyproject.toml), [Database copy helper](scripts/copy_dev_db.py).
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Choose **Explore → NVDA → Run Analysis** to try a new report, or open **Reports** to inspect a seeded one. The demo uses a temporary database and discards it on exit.
 
-## Choose how to start Sextant
+<details>
+<summary>macOS and Linux commands</summary>
 
-| Goal | Startup | Market data and analysis |
-| --- | --- | --- |
-| Explore a seeded demo | `.venv\Scripts\python.exe scripts\ui_smoke.py --serve --port 8000` | Recorded fixtures, sample reports and scripted mock analysis in an isolated copy. Open the printed URL. |
-| Explore current data with mock-only execution | `.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000` | Current provider data by default. This FastAPI entry point can start only scripted mock analysis. Set `SEXTANT_OFFLINE=1` for fixtures. |
-| Do personal research with Local or Gemini | `.venv\Scripts\python.exe scripts\serve_analysis.py --port 8000` | Dedicated one-worker IPv4 loopback launcher. Real analysis requires explicit server opt-in, live market data mode, a configured profile and per-run confirmation. |
+```bash
+git clone https://github.com/Dollar-P/Sextant-AI-Financial-Research-Laboratory.git
+cd Sextant-AI-Financial-Research-Laboratory
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev,api]'
+npm --prefix web ci
+npm --prefix web run build
+.venv/bin/python scripts/ui_smoke.py --serve --port 8000
+```
 
-For the frontend development workflow, `scripts\dev.ps1 -Offline` starts the mock-only API and Vite with recorded fixtures. The production frontend served by the API uses the build in `web/dist`. The demo can run without credentials. Keep using the same loopback URL to retain appearance, interface mode, sidebar, watchlist and recent assets in that browser. The demo ledger is discarded when the demo exits. The optional `--serve-analysis` mode of the smoke harness uses fake providers to demonstrate the confirmation and progress screens. [Development script](scripts/dev.ps1), [Offline harness](scripts/ui_smoke.py), [Managed launcher](scripts/serve_analysis.py).
+</details>
 
-## Start the managed research app
+## Research workflow
 
-Stop any server using that port. Use a dedicated personal database and remove any `SEXTANT_FIXTURES` override from your shell or `.env`. This command enables managed execution while leaving Gemini disabled. To enable Gemini, configure it as described below before starting the launcher.
+### 1. Explore an asset
+
+Find an asset in **Explore** or press **Ctrl+K** (**⌘K** on Mac). The asset workspace brings its price chart, technical indicators, reported financials, macro series, and news into one view. Source coverage depends on the asset and provider.
+
+![NVDA workspace with daily candlesticks, trading volume, and market context](docs/presentation/screenshots/overview/nvda.png)
+
+*NVDA in the offline workspace. The Technicals, Fundamentals, Macro, and News tabs open directly from the asset.*
+
+### 2. Run the AI committee
+
+Choose a horizon and model profile in **AI Analysis**. In **Research** mode, **Multi source full** adds shared technical, fundamental, macro, and news evidence. Specialist analysts produce structured findings, Bull and Bear debate the case, and a Judge synthesizes the result. The run view shows analyst progress and tool activity.
+
+![A saved PAM report showing Bull and Bear arguments beside the Judge's synthesis](docs/presentation/screenshots/agents/pam-debate-and-judge.png)
+
+*Bull–Bear debate and Judge synthesis from the archived PAM Gemini run, viewed in the offline presentation workspace.*
+
+### 3. Inspect the forecast and its evidence
+
+**Forecast** shows the simulated price range, P10/P50/P90, and estimated P(up). Compare it with Random Walk, Momentum, SMA Trend, and Quant Only for the same starting price and horizon. **Data & Evidence** lets you inspect the source snapshots used in the report. **Export research ZIP** packages the saved run for review.
+
+![PAM Monte Carlo forecast fan, price percentiles, and baseline comparison](docs/presentation/screenshots/forecasts/pam-monte-carlo-and-baselines.png)
+
+*Forecast distribution and baselines from the same archived PAM Gemini report.*
+
+![NVDA report showing evidence coverage, citation resolution, and source details](docs/presentation/screenshots/evidence/fixture-citations.png)
+
+*Evidence and citation inspection in an NVDA report produced by the offline demo.*
+
+### 4. Evaluate outcomes
+
+Use **Research Lab → History** to find runs, **Experiments** to compare configurations, and **Evaluation** to inspect observed outcomes and baseline metrics such as directional hit rate, Brier score, and interval coverage. In provider mode, **Evaluate due forecasts** retrieves actual prices for eligible forecasts. Demo runs, verification runs, and legacy results are excluded from headline evaluation. The screenshot below uses an illustrative outcome from the R4 review workspace. [Research guide](docs/guides/RESEARCH_GUIDE.md) · [Evaluation plan](docs/evaluation_plan_v2.md)
+
+![Research Lab Evaluation screen with outcome counts and baseline metrics](review/r4/r4-desktop-evaluation.png)
+
+## How it works
+
+![Swing pipeline from run admission and market evidence through the analyst committee, debate, forecasting, and persistence](docs/presentation/diagrams/03-research-pipeline.png)
+
+The **React / TypeScript** workspace talks to a **FastAPI** backend over REST and receives run updates over Server-Sent Events. A plugin-based Python engine defines pipeline stages, analyst roles, tool access, forecasting methods, and metrics. Quantitative code computes indicators, volatility, and the Monte Carlo distribution. The committee interprets evidence and contributes a directional score to the forecast. **SQLite** stores runs, experiment configurations, and evidence snapshots. [System architecture](docs/design/ARCHITECTURE.md) · [Swing pipeline](pipelines/swing_default.yaml)
+
+Forecast probabilities and intervals are model estimates. The report also shows the committee's self-assessed confidence. Evaluation depends on observed outcomes, sample size, and data availability.
+
+## Run with Local or Gemini
+
+After building the frontend, copy [`.env.example`](.env.example) to an ignored `.env` if you are setting up providers. Configure **Local** with `LOCAL_BASE_URL` and `LOCAL_MODEL` for an OpenAI-compatible endpoint such as LM Studio. Choose a model with tool calling and structured JSON support. For **Gemini**, set `GEMINI_API_KEY`, check the model IDs and price entries in [`config/models.yaml`](config/models.yaml), and review the pricing for your provider account.
+
+This PowerShell setup enables managed Local research in a separate SQLite database. To enable Gemini as well, change the soft-stop flag below to `"1"` before starting the launcher. Stop the offline demo first if it is using the same port. Clear any custom `SEXTANT_FIXTURES` setting before running with provider data.
 
 ```powershell
 $env:SEXTANT_DB = "data/research.db"
@@ -46,90 +101,23 @@ $env:SEXTANT_ANALYSIS_GEMINI_SOFT_STOP = "0"
 .venv\Scripts\python.exe scripts\serve_analysis.py --port 8000
 ```
 
-Open [Sextant on loopback](http://127.0.0.1:8000). The managed launcher is for one owner on their own machine. It enforces same-origin confirmation and uses a database execution lock. A fixture-mode server makes real execution unavailable. Health reports the database name and data mode. [Health endpoint](http://127.0.0.1:8000/api/health), [Server policies](api/analysis_profiles.py).
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and select **Local · Swing** or, when enabled, **Gemini · Swing**. Managed profiles support **1W**, **1M**, and **3M** horizons. Review the models, inputs, and tracked cost estimate in the preview before confirming a run. Gemini estimates come from Sextant's local ledger. Billing details are available in the provider's dashboard. [Local setup](docs/guides/LOCAL_LLM.md) · [Provider and billing comparison](docs/history/MODEL_COMPARISON.md) · [Managed profile settings](config/analysis.yaml)
 
-### Local via LM Studio
-
-1. Load a model in LM Studio and start its OpenAI-compatible server. Choose a model that supports tool calls and structured JSON. The model's speed and financial reasoning depend on the model and hardware.
-2. Set `LOCAL_BASE_URL` in `.env`, for example `http://127.0.0.1:1234/v1`. Set `LOCAL_MODEL` to the exact model ID returned by that server. Use the ID without the `local:` prefix. For the example above, the following reads the model list without generating output.
-
-   ```powershell
-   (Invoke-RestMethod 'http://127.0.0.1:1234/v1/models').data | Select-Object id
-   ```
-
-3. In **Run Analysis**, select **Local · Swing**. **Quick** disables reasoning effort during synthesis. **Deep** enables it for selected steps and can take longer. Sextant has a configured provider charge of zero for Local. Hardware and hosted-model costs are external to Sextant. [Local setup and thinking behavior](docs/guides/LOCAL_LLM.md), [Local gateway](core/llm/providers/openai_compat.py).
-
-### Gemini
-
-1. Add your `GEMINI_API_KEY` to the ignored `.env`. Review pricing, entitlements and limits for that credential and project before enabling it.
-2. Check the exact model IDs for the analyst and judge roles under `providers.gemini.defaults.swing`. Each ID needs a Gemini entry with positive input and output prices in `config/models.yaml`. The reviewed configuration used `gemini-3.5-flash-lite` for both roles. A preview shows the active configuration and its pricing assumptions.
-3. Change `SEXTANT_ANALYSIS_GEMINI_SOFT_STOP` to `1` in the launcher environment. Restart the managed launcher and select **Gemini · Swing**. Preview generates no inference and supplies no connectivity guarantee. Review the individual run and give explicit approval before confirming. [Configured models and pricing](config/models.yaml), [Gemini soft stop and allowed profiles](config/analysis.yaml), [Real validation results](docs/history/MODEL_COMPARISON.md).
-
-The shipped managed profiles allow `swing_default` with **1W**, **1M** and **3M** horizons. The scripted mock can also open the configured scalp pipeline and horizons. The CLI has its own run flags and defaults and can use a real provider. Use both `--mock` and `--offline` for an offline CLI demo. Use a separate database for those runs.
-
-```powershell
-$env:SEXTANT_DB = "data/demo.db"
-.venv\Scripts\python.exe cli.py run NVDA swing 1M --mock --offline
-```
-
-## Multi-source research
-
-Asset Workspace tabs load independently and use the same normalized evidence as agent tools. Technicals identify the selected feed and allow overlays on the loaded bars. Fundamentals show original SEC units and fiscal periods. News groups copies and identifies publisher, publication and retrieval times. Opening these views makes no model call. Saved reports offer **Export research ZIP** in the report header. [Presentation assets](docs/presentation/PRESENTATION_GUIDE.md), [Workspace upgrade progress](WORKSPACE_INTEGRITY_PROGRESS.md).
-
-
-In **Research** mode, choose a **Research data profile** when starting an analysis. Select **Multi source full** to prepare shared technical, SEC, macro and news evidence and grant the committee the corresponding tools. **Plugins ? Data providers** shows configuration, supported capabilities and observed status. Saved reports show research coverage and evidence links under **Data & Evidence**.
+For market data exploration with scripted analysis, run `.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000`. For a reproducible offline run from the CLI:
 
 ```powershell
 $env:SEXTANT_DB = "data/demo.db"
 .venv\Scripts\python.exe cli.py run NVDA swing 1M --mock --offline --data-profile multi_source_full --seed 7
 ```
 
-Edit `config/data_providers.yaml` for provider priorities and availability. Put credentials in `.env` using `.env.example` as a reference. Standard runs use the existing data flow. [Provider status and validation](DATA_PROVIDER_STATUS.md), [Research profiles and setup](docs/guides/DATA_RESEARCH.md).
+## Documentation
 
-## Daily research workflow
-
-1. Open **Explore** and find a ticker such as NVDA, BTC-USD or GC=F. Try the price chart's range controls. Check observation dates and source links in **Technicals**, **Fundamentals**, **Macro** and **News**. Current market views label recorded fixture and provider data. Select **Watch** to keep an asset on your watchlist.
-2. Open **Run Analysis** from the asset or choose an asset in **AI Analysis**. Set the horizon and profile, then review the terms. Research mode includes the verification toggle for a `smoke` run outside headline evaluation. Check the exact models, data mode and cost terms before confirming a managed run.
-3. Follow analyst progress and open the saved report when it appears. Cancellation stops at cooperative boundaries. An admitted call can still finish. Interrupted jobs remain visible in **Research Lab → History → Analysis jobs** and require a new deliberate launch if you choose to run again.
-4. Start in **Overview** and open **Forecast** for P10, P50, P90 and baseline comparisons. **Data & Evidence** opens the original source snapshots. Expand **More research detail** in Standard mode for the analyst outputs, debate and run metadata. Model-reported confidence is the committee's self-assessment. Estimated P(up) comes from the forecast distribution. Each saved report has its own input price, timestamp and evidence.
-5. Use **Reports** for a ticker search and **Research Lab → History** for detailed filtering. Open **Experiments** to compare configurations and **Evaluation** for saved outcomes and baseline metrics. In provider data mode, **Evaluate due forecasts** fetches actual prices for eligible due outcomes. Use **Plugins** to inspect source and model configuration or open the versioned prompt editor. [Research workflow and metrics](docs/guides/RESEARCH_GUIDE.md).
-
-## Budget and billing
-
-| Figure | Meaning |
+| Guide | What it covers |
 | --- | --- |
-| **Admission estimate** | The conservative managed Gemini quote. It includes the base estimate and a Search allowance where applicable. The server admits a preview only if it fits the tracked limits. |
-| **Observed median** | A descriptive median of recent completed matching tracked runs, displayed with the sample count. One observation is a small sample. |
-| **Tracked list-price cost** | Sextant's usage ledger multiplied by configured prices, including tracked Search units. Managed Gemini checks this ledger before each call. |
-| **Estimated after local Search allowance** | Sextant's ledger estimate applying its configured Search allowance. The allowance is an application setting. |
-| **Independently billed cost** | The provider's own billing record. Sextant does not import it. Billing tier, credits, taxes and reporting delays can affect what you see in the provider dashboard. |
+| [Presentation gallery](docs/presentation/PRESENTATION_GUIDE.md) | Screenshots, architecture diagrams, and example report exports |
+| [Data and providers](docs/guides/DATA_RESEARCH.md) · [Provider status](DATA_PROVIDER_STATUS.md) | Data sources, research profiles, configuration, and coverage |
+| [Research guide](docs/guides/RESEARCH_GUIDE.md) | Experiment setup, ablations, baseline metrics, and point-in-time controls |
+| [Architecture](docs/design/ARCHITECTURE.md) · [Plugin guide](docs/guides/PLUGIN_GUIDE.md) | Engine design and how to extend Sextant |
+| [Release review](docs/history/FINAL_REVIEW.md) | Verification commands, validation results, and release limits |
 
-`BUDGET_THB` and `USD_THB` define the configured total. The shipped Gemini profile's **$0.50 tracked soft stop** blocks further calls once that threshold is reached. An in-flight call can exceed it, or return incomplete billing metadata. Use the same research database to maintain a consistent local ledger. Separate databases do not share tracked spend. [Budget implementation](core/cost.py), [Configuration and tracked-price comparison](docs/history/MODEL_COMPARISON.md#preview-tracked-cost-and-billing).
-
-## Known limitations
-
-- This is an exploratory research tool. The saved distributions and model confidence do not establish predictive power or calibration. Automated confirmatory collection is deferred under evaluation plan v2.1.
-- Models can misread units, indicators, timing and citations. Check decision-critical claims against the actual snapshot and upstream source. Ticker relevance is heuristic, and news feeds may include broader market context.
-- Provider coverage, publication times and market data freshness vary. Vendor fundamentals may lack an observation time or fiscal basis. CPI YoY is unavailable when its comparison month is missing. Older reports retain their historical evidence. Some intraday windows use the visibly flagged volatility fallback.
-- Historical evidence is readable and can be replayed as saved events. The managed launch form has no exact historical input or timestamp replay for new inference. Billing imports, portfolio or order management, plugin editing and a visual pipeline builder are outside this release.
-
-## Project folders
-
-| Folder | Purpose |
-| --- | --- |
-| `web/src/features/` | Analysis, market, reports, lab, plugins and workspace pages. |
-| `web/src/ui/`, `web/src/styles/`, `web/src/lib/` | Shared interface components, themes, API client and formatting. |
-| `api/`, `core/`, `evaluation/`, `mcp_server/` | Server routes, pipeline engine, evaluation and MCP tools. |
-| `plugins/`, `pipelines/`, `prompts/`, `templates/`, `config/` | Plugin extensions, pipeline definitions, prompts and settings. |
-| `tests/`, `api/tests/`, `web/e2e/` | Python and browser verification, including recorded market fixtures. |
-| `docs/` | Architecture, guides, plans and milestone history. |
-
-A fresh install creates its database under `data/` when it needs to save a run. To continue with your personal research, point `SEXTANT_DB` at your existing database and configure your local `.env`.
-
-## More documentation
-
-- [Research Guide](docs/guides/RESEARCH_GUIDE.md) for experiment design, ablations, evaluation and bias controls.
-- [Plugin Guide](docs/guides/PLUGIN_GUIDE.md) for extension contracts, tests and versioning.
-- [Final Review](docs/history/FINAL_REVIEW.md) for the verified release, limits and deferred research directions.
-- [UI plan](docs/plans/UI_UX_PLAN.md) and [workspace change history](docs/history/UI_UX_PROGRESS.md).
-- [Progress](docs/history/PROGRESS.md) for the milestone record and [R4 review](docs/history/R4_REPORT.md) for walkthroughs and screenshots.
+Sextant grew out of [Funny Oracle](https://github.com/Dollar-P/funny-oracle) and is released under the [MIT License](LICENSE). Built for research and education.
