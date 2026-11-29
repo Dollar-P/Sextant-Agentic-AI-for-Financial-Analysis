@@ -1,0 +1,17 @@
+id: graham_number
+kind: feature
+version: 1.0.0
+name: Graham number
+description: "Benjamin Graham's fair-value ceiling √(22.5 × EPS × book value per share), and the price's margin of safety against it. EPS and BVPS are derived from get_fundamentals (price / P/E, price / P/B)."
+enabled: false                 # the S5/P3 extensibility test; switch on to use it (a new experiment)
+inputs: ["source:get_fundamentals"]
+params_schema:
+  type: object
+  properties:
+    multiplier: {type: number, default: 22.5, exclusiveMinimum: 0, description: "Graham's 15 × P/E times 1.5 × P/B"}
+outputs:
+  eps: {description: "trailing earnings per share = price / trailing P/E", unit: price}
+  bvps: {description: "book value per share = price / price-to-book", unit: price}
+  graham_number: {description: "√(22.5 × EPS × BVPS): the most a defensive investor would pay per share", unit: price}
+  margin_of_safety_pct: {description: "% by which the Graham number exceeds (+) or falls short of (−) the price", unit: "%"}
+  graham_label: {description: "below_graham (price under the Graham number) | above_graham | n/a (losses or no book value)", unit: label}

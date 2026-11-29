@@ -1,0 +1,21 @@
+id: psychology
+kind: agent
+version: 1.3.0
+name: Market psychology analyst
+display_name: Sentiment
+description: Crowd psychology — VIX, Fear & Greed, distance from highs, momentum and headline tone.
+role: market psychology / sentiment
+template: analyst@v2
+research_template: analyst@v4
+focus: v2
+model_role: analyst
+tools:                          # Funny Oracle agents/psychology.py
+  "*": [get_sentiment, get_news, get_price_history]
+research_tools:
+  "*": [get_event_timeline, get_market_structure]
+uses_search: true
+uses_news_brief: true
+max_turns: 8
+checks: [score_direction_consistency, unverified_numbers]
+features:
+  "*": [vix_zone, data_age]

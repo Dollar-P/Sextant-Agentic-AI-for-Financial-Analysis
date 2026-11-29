@@ -1,0 +1,10 @@
+id: pinball
+kind: metric
+version: 1.0.0
+name: Pinball loss (P10 / P50 / P90)
+description: "Quantile loss of the P10, P50 and P90 forecasts in return units (q/price_now − 1 vs actual/price_now − 1), so assets are comparable; the metric is their mean."
+enabled: true
+inputs: [forecasts]
+unit: return
+higher_is_better: false
+min_n: 30

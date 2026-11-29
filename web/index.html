@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      let appearance;
+      try { appearance = JSON.parse(localStorage.getItem("sextant:appearance")); } catch {}
+      document.documentElement.dataset.theme =
+        appearance === "light" || appearance === "dark" ? appearance :
+          matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    </script>
+    <style>
+      :root { color-scheme: light; background: #f4f7f3; }
+      :root[data-theme="dark"] { color-scheme: dark; background: #101915; }
+    </style>
+    <title>Sextant</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+id: fundamentals_pct
+kind: feature
+version: 1.0.0
+name: Fundamentals in percent
+description: "get_fundamentals returns growth, margins and ROE as fractions (1.032 = +103.2 %). This feature gives the ready-made percent values, so the model never converts fractions itself (P4 finding 2)."
+enabled: true
+inputs: ["source:get_fundamentals"]
+outputs:
+  revenue_growth_yoy_pct: {description: "revenue growth year over year (get_fundamentals revenue_growth_yoy × 100)", unit: "%"}
+  earnings_growth_yoy_pct: {description: "earnings growth year over year (earnings_growth_yoy × 100)", unit: "%"}
+  gross_margin_pct: {description: "gross margin (gross_margin × 100)", unit: "%"}
+  operating_margin_pct: {description: "operating margin (operating_margin × 100)", unit: "%"}
+  profit_margin_pct: {description: "net profit margin (profit_margin × 100)", unit: "%"}
+  roe_pct: {description: "return on equity (roe × 100)", unit: "%"}

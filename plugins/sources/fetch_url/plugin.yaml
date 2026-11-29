@@ -1,0 +1,18 @@
+id: fetch_url
+kind: source
+version: 1.0.0
+name: Fetch a web page
+description: "Read one public web page (article text, max 1,500 chars) from a url returned by web_search."
+enabled: true
+tool_name: fetch_url
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    url: {type: string}
+    max_chars: {type: integer, default: 1500, description: "200–1500 (clamped)"}
+  required: [url]
+asset_types: [stock, crypto, gold]
+cache_ttl_s: 2700
+point_in_time: false
+payload_max_bytes: 2048

@@ -1,0 +1,9 @@
+id: nvt_proxy
+kind: feature
+version: 1.0.0
+name: NVT proxy
+description: "Market cap / 24h volume (get_onchain_lite returns the inverse, volume_to_mcap) — replaces the NVT arithmetic in the crypto valuation prompt (MIGRATION D4)."
+enabled: true
+inputs: ["source:get_onchain_lite"]
+outputs:
+  nvt_proxy: {description: "market cap divided by 24h trading volume (higher = less turnover per $ of value)", unit: x}

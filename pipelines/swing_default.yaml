@@ -1,0 +1,32 @@
+# The Funny Oracle orchestrator as a pipeline (swing). Validated in P1 (core/config.py), run in P3.
+id: swing_default
+mode: swing
+required_stages: [resolve_asset, budget_check, price_and_sigma, analysts, judge]   # failure stops the run, nothing is stored
+stages:
+  - resolve_asset
+  - budget_check
+  - price_and_sigma: {lookback: 1y}
+  - data_quality                    # flags only: stored and shown, no confidence change (MIGRATION D5)
+  - preload_evidence: {plugin: research_evidence}
+  - news: {search: auto, max_turns: 3}   # grounded | news_search | news_tool | news_web | off
+  - analysts:
+      agents: [business, technical, valuation, macro, psychology]
+      max_turns: 8
+      timeout_s: 60                 # local provider uses LOCAL_TIMEOUT_S / LOCAL_MAX_TURNS
+      weights:
+        stock:  {business: 0.25, technical: 0.15, valuation: 0.25, macro: 0.15, psychology: 0.20}
+        crypto: {business: 0.15, technical: 0.25, valuation: 0.10, macro: 0.20, psychology: 0.30}
+        gold:   {business: 0.10, technical: 0.20, valuation: 0.15, macro: 0.40, psychology: 0.15}
+  - aggregate: {algorithm: weighted_mean}
+  - debate:
+      thinking: debate              # thinking.debate in config/models.yaml (low — MIGRATION D2)
+      max_turns: 1
+      turns:
+        - {agent: bull, prompt: bull,       turn: opening,  words: 150}
+        - {agent: bear, prompt: bear,       turn: rebuttal, words: 150}
+        - {agent: bull, prompt: bull_reply, turn: reply,    words: 80}
+  - judge: {max_adjustment: 0.2, max_turns: 1}
+  - forecast:                       # lambda, paths, fan points and seed policy: config/settings.yaml forecast
+      primary: monte_carlo_gbm
+      baselines: [random_walk, momentum, sma_trend, quant_only]   # MIGRATION D1
+  - record

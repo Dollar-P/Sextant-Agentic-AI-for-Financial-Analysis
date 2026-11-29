@@ -1,0 +1,21 @@
+id: quant_only
+kind: forecaster
+version: 1.0.0
+name: Quant only (no LLM)
+description: "Score from the deterministic indicator labels (label_score), then the analytic GBM forecast. No LLM."
+enabled: true
+inputs: [context]              # price_now, sigma_per_step, steps, signals (get_indicators signals block)
+modes: [swing]                 # labels are daily-bar rules (MIGRATION D1)
+params_schema:
+  type: object
+  properties:
+    lambda: {type: number, default: 0.5, exclusiveMinimum: 0}
+    confidence: {type: number, default: 0.6, minimum: 0, maximum: 1}
+    label_scores:
+      type: object
+      default:
+        sma_regime: {values: {golden_cross_regime: 1, death_cross_regime: -1}, weight: 0.30}
+        trend_vs_sma200: {values: {above: 1, below: -1}, weight: 0.20}
+        trend_vs_sma50: {values: {above: 1, below: -1}, weight: 0.20}
+        macd_momentum: {values: {bullish_strengthening: 1, bullish_fading: 0.5, bearish_fading: -0.5, bearish_strengthening: -1}, weight: 0.20}
+        rsi_zone: {values: {bullish: 0.5, bearish: -0.5, overbought: -0.5, oversold: 0.5}, weight: 0.10}

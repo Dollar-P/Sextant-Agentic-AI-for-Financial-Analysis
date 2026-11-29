@@ -1,0 +1,25 @@
+id: data_quality
+kind: check
+version: 1.0.0
+name: Data quality
+description: Flags stale data, missing bars, zero volume and no data on the run's price bars (flags only, MIGRATION D5).
+enabled: true
+inputs: [context]              # context: bars (OHLCV DataFrame), mode, interval, asset_type, now
+on_fail: flag
+flags:
+  no_data: no price bars at all
+  stale: the last bar is older than the allowed age for this interval and asset type
+  missing_bars: gaps in the last bars beyond the allowed size
+  zero_volume: zero volume on the last bars (stock, crypto)
+params_schema:                 # defaults = Funny Oracle core/data_quality.py constants
+  type: object
+  properties:
+    daily_max_age_days:
+      type: object
+      default: {stock: 4, gold: 4, crypto: 2}
+    intraday_max_age_steps: {type: integer, default: 3, minimum: 1}
+    tail_bars: {type: integer, default: 31, minimum: 2}
+    crypto_missing_ratio: {type: number, default: 0.10, minimum: 0, maximum: 1}
+    daily_gap_days: {type: integer, default: 5, minimum: 1}
+    weekly_gap_days: {type: integer, default: 15, minimum: 1}
+    zero_volume_bars: {type: integer, default: 3, minimum: 1}

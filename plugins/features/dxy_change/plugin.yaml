@@ -1,0 +1,15 @@
+id: dxy_change
+kind: feature
+version: 1.0.0
+name: Dollar-index change
+description: "~1-month % change of DXY from get_macro with a stronger / flat / weaker label (gold and crypto macro prompts, MIGRATION D4)."
+enabled: true
+inputs: ["source:get_macro"]
+params_schema:
+  type: object
+  properties:
+    flat_pct: {type: number, default: 1.0, minimum: 0, description: "|change| below this % is flat"}
+outputs:
+  dxy: {description: "US dollar index level", unit: index}
+  dxy_chg_1m_pct: {description: "change over ~22 trading days", unit: "%"}
+  dollar_trend: {description: "stronger | flat | weaker (|change| < 1 % = flat) | n/a — a stronger dollar is a headwind for gold", unit: label}

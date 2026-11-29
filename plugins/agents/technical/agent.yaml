@@ -1,0 +1,21 @@
+id: technical
+kind: agent
+version: 1.3.0
+name: Technical analyst
+display_name: Technical
+description: Trend, momentum, support / resistance and volume from the deterministic indicator labels.
+role: technical
+template: analyst@v2
+research_template: analyst@v4
+focus: v2
+model_role: analyst
+tools:                          # Funny Oracle agents/technical.py
+  "*": [get_price_history, get_indicators]
+research_tools:
+  "*": [get_market_structure, get_relative_strength]
+uses_search: false
+uses_news_brief: false
+max_turns: 8
+checks: [score_direction_consistency, unverified_numbers]
+features:
+  "*": [data_age]

@@ -1,0 +1,17 @@
+id: get_fundamentals
+kind: source
+version: 1.0.0
+name: Fundamentals
+description: "Valuation & quality metrics: P/E, forward P/E, PEG, EV/EBITDA, margins, revenue growth, FCF, debt/equity, analyst targets. Mostly meaningful for stocks/ETFs."
+enabled: true
+tool_name: get_fundamentals
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    ticker: {type: string, minLength: 1}
+  required: [ticker]
+asset_types: [stock]
+cache_ttl_s: 21600
+point_in_time: false             # yfinance fundamentals are "as of now"
+payload_max_bytes: 2048

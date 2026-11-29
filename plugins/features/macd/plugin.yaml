@@ -1,0 +1,19 @@
+id: macd
+kind: feature
+version: 1.0.0
+name: MACD
+description: EMA(fast) − EMA(slow) of closes, its signal line and histogram.
+enabled: true
+inputs: ["bars:1d:400"]
+params_schema:
+  type: object
+  properties:
+    fast: {type: integer, default: 12, minimum: 2}
+    slow: {type: integer, default: 26, minimum: 3}
+    signal: {type: integer, default: 9, minimum: 2}
+    recent: {type: integer, default: 10, minimum: 2, description: "how many histogram values to return for labels"}
+outputs:
+  line: {description: "MACD line at the last bar (EMA12 − EMA26), in price units", unit: price}
+  signal: {description: "MACD signal line (EMA9 of the MACD line), in price units", unit: price}
+  hist: {description: "MACD histogram (line − signal); > 0 = bullish momentum", unit: price}
+  hist_recent: {description: "last N non-missing histogram values, oldest first (input for signal_labels)", unit: price list}

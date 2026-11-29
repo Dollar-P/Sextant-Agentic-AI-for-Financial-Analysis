@@ -1,0 +1,18 @@
+id: market_structure
+kind: feature
+version: 1.0.0
+name: Market structure
+description: Daily completed-bar statistics computed independently for each labeled feed.
+inputs: [bars:1d:64]
+outputs:
+  return_1_pct: {description: One-bar close-to-close return, unit: "%"}
+  return_5_pct: {description: Five-bar close-to-close return, unit: "%"}
+  return_20_pct: {description: Twenty-bar close-to-close return and 20-bar ROC, unit: "%"}
+  return_63_pct: {description: Sixty-three-bar close-to-close return, unit: "%"}
+  trend_vs_sma20_pct: {description: Close relative to the 20-bar moving average, unit: "%"}
+  drawdown_20_pct: {description: Latest close relative to the trailing 20-bar high close, unit: "%"}
+  realized_vol_20_daily_pct: {description: Sample standard deviation of 20 daily returns, unit: "%"}
+  relative_volume_20: {description: Latest bar volume divided by preceding 20-bar mean, unit: ratio}
+  typical_price_vwap_proxy_20: {description: Completed-bar volume-weighted typical price proxy, unit: price}
+  obv_change_19: {description: Signed total volume over 19 changes within the 20-bar window, unit: volume}
+  adx14_ewm: {description: 14-bar directional strength using exponential smoothing, unit: index}

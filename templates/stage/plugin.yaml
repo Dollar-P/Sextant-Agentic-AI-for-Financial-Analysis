@@ -1,0 +1,14 @@
+# Template for a custom pipeline stage type. Copy to plugins/stages/<id>/ (folder name = id) and use it in a
+# pipeline as "- my_stage: {...}". Never edit core/pipeline.py for a feature.
+id: my_stage
+kind: stage
+version: 1.0.0
+name: My stage
+description: What the stage does to the run.
+enabled: false
+reads: []                      # RunContext slots read
+writes: [notes]                # RunContext slots written
+params_schema:
+  type: object
+  properties:
+    message: {type: string, default: hello}

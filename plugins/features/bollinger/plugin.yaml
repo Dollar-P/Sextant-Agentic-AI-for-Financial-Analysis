@@ -1,0 +1,17 @@
+id: bollinger
+kind: feature
+version: 1.0.0
+name: Bollinger bands
+description: SMA(period) ± k population standard deviations of closes, and %B.
+enabled: true
+inputs: ["bars:1d:400"]
+params_schema:
+  type: object
+  properties:
+    period: {type: integer, default: 20, minimum: 2}
+    k: {type: number, default: 2.0, minimum: 0}
+outputs:
+  upper: {description: "upper band (SMA20 + 2 sd)", unit: price}
+  mid: {description: "middle band (SMA20)", unit: price}
+  lower: {description: "lower band (SMA20 − 2 sd)", unit: price}
+  pct_b: {description: "%B: position of the last close in the bands (0 = lower band, 1 = upper band)", unit: ratio}

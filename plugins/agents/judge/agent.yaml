@@ -1,0 +1,13 @@
+id: judge
+kind: agent
+version: 1.2.0
+name: Judge
+description: Weighs reports and debate; adjusts the team score by at most ±0.2 and states thesis, risks and catalysts.
+role: judge
+template: judge@v2
+research_template: judge@v3
+output: verdict
+model_role: judge
+max_turns: 1
+features:
+  "*": [score_dispersion]

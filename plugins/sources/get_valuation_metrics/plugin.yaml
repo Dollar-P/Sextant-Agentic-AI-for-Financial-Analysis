@@ -1,0 +1,19 @@
+id: get_valuation_metrics
+kind: source
+version: 1.0.0
+name: valuation metrics
+description: Indicative raw IEX price to reported annual diluted EPS for supported share classes.
+tool_name: get_valuation_metrics
+asset_types: [stock]
+data_domain: fundamental
+data_capability: statements
+cache_ttl_s: 900
+point_in_time: false
+input_schema:
+  type: object
+  required: [ticker]
+  additionalProperties: false
+  properties:
+    ticker: {type: string, minLength: 1, maxLength: 16}
+    offset: {type: integer, minimum: 0, maximum: 200, default: 0}
+    limit: {type: integer, minimum: 1, maximum: 10, default: 8}

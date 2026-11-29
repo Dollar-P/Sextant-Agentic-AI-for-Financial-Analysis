@@ -1,0 +1,10 @@
+id: band_coverage
+kind: metric
+version: 1.0.0
+name: P10–P90 band coverage
+description: "Share of outcomes inside the P10–P90 band; a calibrated forecaster covers 80 %."
+enabled: true
+inputs: [forecasts]
+unit: fraction
+higher_is_better: false        # closeness to the 0.80 target matters, not size; see values.target
+min_n: 30

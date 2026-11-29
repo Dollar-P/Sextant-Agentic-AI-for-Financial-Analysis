@@ -1,0 +1,22 @@
+id: macro
+kind: agent
+version: 1.3.0
+name: Macro analyst
+display_name: Macro
+description: Rates, curve, inflation, dollar, real yields and risk appetite.
+role: macro
+template: analyst@v2
+research_template: analyst@v4
+focus: v2
+model_role: analyst
+tools:                          # Funny Oracle agents/macro.py
+  "*": [get_macro, get_news]
+research_tools:
+  "*": [get_macro_series, get_macro_regime, get_yield_curve, get_credit_conditions, get_event_timeline]
+uses_search: true
+uses_news_brief: true
+max_turns: 8
+checks: [score_direction_consistency, unverified_numbers]
+features:
+  stock: [real_yield_change, data_age]
+  "*": [real_yield_change, dxy_change, data_age]

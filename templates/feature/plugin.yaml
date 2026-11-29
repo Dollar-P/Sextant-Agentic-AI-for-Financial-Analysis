@@ -1,0 +1,17 @@
+# Template for a feature (deterministic number or label). Copy to plugins/features/<id>/ (folder name = id).
+id: my_feature
+kind: feature
+version: 1.0.0
+name: My feature
+description: What it measures.
+enabled: false
+inputs: ["bars:1d:400"]          # declared data dependencies
+params_schema:                   # every threshold is a param: params enter the experiment hash
+  type: object
+  properties:
+    period: {type: integer, default: 14, minimum: 2}
+    near_pct: {type: number, default: 0.5, minimum: 0}
+requires_env: []
+outputs:                         # the LLM reads description + unit
+  my_value: {description: "% distance of the last close from its N-bar simple moving average", unit: "%"}
+  my_label: {description: "Deterministic label: above | below | near (within ±near_pct %)", unit: label}

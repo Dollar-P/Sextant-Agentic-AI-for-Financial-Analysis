@@ -1,0 +1,15 @@
+id: monte_carlo_gbm
+kind: forecaster
+version: 1.0.0
+name: Monte Carlo GBM
+description: "10,000 log-normal paths from per-step σ, tilted by the team score: |S| = 1 moves the median by λ·σ_horizon. P10/P50/P90, P(up), fan per step."
+enabled: true
+inputs: [context]              # price_now, sigma_per_step, steps, s_final, step_label
+modes: [swing, scalp]
+params_schema:                 # defaults = config/settings.yaml forecast (lambda, mc_paths, fan_points)
+  type: object
+  properties:
+    lambda: {type: number, default: 0.5, exclusiveMinimum: 0}
+    paths: {type: integer, default: 10000, minimum: 100}
+    fan_points: {type: integer, default: 100, minimum: 2}
+    seed: {type: [integer, "null"], default: null, description: "set per run (seed_policy per_run) and stored with it"}

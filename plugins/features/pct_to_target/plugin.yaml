@@ -1,0 +1,12 @@
+id: pct_to_target
+kind: feature
+version: 1.0.0
+name: Gap to analyst targets
+description: "% gap from the current price to the analyst mean / low / high targets (replaces 'the gap to the analyst mean target' arithmetic in the valuation prompt, MIGRATION D4)."
+enabled: true
+inputs: ["source:get_fundamentals"]
+outputs:
+  pct_to_target_mean: {description: "% from price to the analyst mean target (+ = upside)", unit: "%"}
+  pct_to_target_low: {description: "% from price to the lowest analyst target", unit: "%"}
+  pct_to_target_high: {description: "% from price to the highest analyst target", unit: "%"}
+  n_analysts: {description: "number of analyst opinions behind the targets", unit: count}

@@ -1,0 +1,10 @@
+id: log_loss
+kind: metric
+version: 1.0.0
+name: Log loss
+description: "Mean −[y·ln p + (1 − y)·ln(1 − p)] of P(up) vs the outcome; a coin flip scores ln 2 ≈ 0.693."
+enabled: true
+inputs: [forecasts]
+unit: nats
+higher_is_better: false
+min_n: 30

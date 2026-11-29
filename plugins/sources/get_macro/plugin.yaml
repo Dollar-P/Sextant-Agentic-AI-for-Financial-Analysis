@@ -1,0 +1,16 @@
+id: get_macro
+kind: source
+version: 1.1.0
+name: US macro snapshot
+description: "US macro snapshot with observation dates. Rate changes use percentage points. DXY and VIX changes use percent. CPI YoY is unavailable when the previous year's comparison month is missing."
+enabled: true
+tool_name: get_macro
+input_schema:
+  type: object
+  additionalProperties: false
+  properties: {}
+asset_types: [stock, crypto, gold]
+cache_ttl_s: 21600
+point_in_time: false
+payload_max_bytes: 2048
+requires_env: []                 # FRED_API_KEY optional: without it the public FRED CSV endpoint is used

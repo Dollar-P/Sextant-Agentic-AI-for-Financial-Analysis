@@ -1,0 +1,10 @@
+id: per_agent_accuracy
+kind: metric
+version: 1.0.0
+name: Per-agent direction accuracy
+description: "Per analyst: share of reports whose score sign matched the outcome (score 0 and failed reports excluded). Wilson 95 % CI."
+enabled: true
+inputs: [forecasts]            # rows: price_now, actual_price, reports [{agent, score, error}]
+unit: fraction
+higher_is_better: true
+min_n: 30

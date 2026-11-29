@@ -1,0 +1,15 @@
+id: real_yield_change
+kind: feature
+version: 1.0.0
+name: Real-yield change
+description: "~1-month change of the 10Y real yield (DFII10) from get_macro with a rising / flat / falling label (gold valuation and macro prompts, MIGRATION D4)."
+enabled: true
+inputs: ["source:get_macro"]
+params_schema:
+  type: object
+  properties:
+    flat_pp: {type: number, default: 0.10, minimum: 0, description: "|change| below this (percentage points) is flat"}
+outputs:
+  dfii10: {description: "10Y real yield (TIPS) level", unit: "%"}
+  dfii10_chg_1m_pp: {description: "change over ~22 business days", unit: pp}
+  real_yield_trend: {description: "rising | flat | falling (|change| < 0.10 pp = flat) | n/a — rising real yields are a headwind for gold", unit: label}

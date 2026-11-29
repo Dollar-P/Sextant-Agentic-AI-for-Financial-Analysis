@@ -1,0 +1,8 @@
+id: random_walk
+kind: forecaster
+version: 1.0.0
+name: Random walk (no tilt)
+description: "Same σ and horizon as the run, no tilt: median = price now, P(up) = 0.5. Isolates the value of any score."
+enabled: true
+inputs: [context]              # price_now, sigma_per_step, steps
+modes: [swing, scalp]

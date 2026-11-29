@@ -1,0 +1,24 @@
+id: business
+kind: agent
+version: 1.4.0
+name: Business analyst
+display_name: Business
+description: Growth, moat, guidance and earnings / news flow (stocks); adoption and flows (crypto); demand (gold).
+role: business / fundamental
+template: analyst@v2
+research_template: analyst@v4
+focus: v3
+model_role: analyst
+tools:                          # Funny Oracle agents/business.py
+  stock: [get_fundamentals, get_news]
+  "*": [get_news]
+research_tools:
+  stock: [get_financial_statements, get_financial_ratios, get_company_filings, get_company_events, get_insider_transactions]
+  "*": [get_event_timeline]
+uses_search: true
+uses_news_brief: true
+max_turns: 8
+checks: [score_direction_consistency, unverified_numbers]
+features:
+  stock: [pct_to_target, fundamentals_pct, data_age]
+  "*": [data_age]

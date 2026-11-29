@@ -1,0 +1,14 @@
+id: sma
+kind: feature
+version: 1.0.0
+name: Simple moving averages
+description: SMA20 / SMA50 / SMA200 of closes and the % distance of the last close from each.
+enabled: true
+inputs: ["bars:1d:400"]
+outputs:
+  sma20: {description: "20-bar simple moving average of closes (null if fewer than 20 bars)", unit: price}
+  sma50: {description: "50-bar simple moving average of closes (null if fewer than 50 bars)", unit: price}
+  sma200: {description: "200-bar simple moving average of closes (null if fewer than 200 bars)", unit: price}
+  pct_vs_sma20: {description: "% distance of the last close above (+) or below (−) SMA20", unit: "%"}
+  pct_vs_sma50: {description: "% distance of the last close above (+) or below (−) SMA50", unit: "%"}
+  pct_vs_sma200: {description: "% distance of the last close above (+) or below (−) SMA200", unit: "%"}

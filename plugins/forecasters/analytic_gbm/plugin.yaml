@@ -1,0 +1,12 @@
+id: analytic_gbm
+kind: forecaster
+version: 1.0.0
+name: Analytic GBM
+description: "Closed form of monte_carlo_gbm: log return ~ N(S·λ·σ√T, σ√T). Used by quant_only, ablation and backtests."
+enabled: true
+inputs: [context]              # price_now, sigma_per_step, steps, s_final, step_label
+modes: [swing, scalp]
+params_schema:
+  type: object
+  properties:
+    lambda: {type: number, default: 0.5, exclusiveMinimum: 0}

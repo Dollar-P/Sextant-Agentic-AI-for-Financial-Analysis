@@ -1,0 +1,17 @@
+id: dcf_sanity
+kind: feature
+version: 1.0.0
+name: DCF sanity check
+description: "FCF yield and the perpetual FCF growth the price implies (reverse Gordon DCF) — replaces 'a rough DCF sanity check from FCF' in the valuation prompt (MIGRATION D4)."
+enabled: true
+inputs: ["source:get_fundamentals"]
+params_schema:
+  type: object
+  properties:
+    discount_rate: {type: number, default: 0.09, exclusiveMinimum: 0, description: "annual, e.g. 0.09 = 9 %"}
+    cheap_yield_pct: {type: number, default: 5.0}
+    expensive_yield_pct: {type: number, default: 2.0}
+outputs:
+  fcf_yield_pct: {description: "trailing free cash flow / market cap", unit: "%"}
+  implied_growth_pct: {description: "perpetual FCF growth that justifies today's market cap at a 9 % discount rate: g = (r·MC − FCF)/(MC + FCF)", unit: "%"}
+  label: {description: "cheap (FCF yield ≥ 5 %) | fair | expensive (≤ 2 %) | negative_fcf | n/a", unit: label}

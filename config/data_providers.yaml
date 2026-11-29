@@ -1,0 +1,28 @@
+# Domestic IEX, Stooq, Coinbase spot and Yahoo bars are distinct feeds.
+providers:
+  yahoo: {ttl_s: 900}
+  alpaca: {ttl_s: 900, min_interval_s: 0.35}
+  stooq: {ttl_s: 3600}
+  coinbase: {ttl_s: 900}
+  cboe: {ttl_s: 3600}
+  sec: {ttl_s: 21600, min_interval_s: 0.2}
+  fred: {ttl_s: 21600, min_interval_s: 0.25}
+  fred_csv: {ttl_s: 21600, min_interval_s: 0.25}
+  bls: {ttl_s: 21600, min_interval_s: 0.5}
+  gdelt: {ttl_s: 1800, min_interval_s: 5}
+  fed_rss: {ttl_s: 1800}
+routes:
+  bars: [yahoo, alpaca, stooq, coinbase]
+  volatility: [cboe]
+  statements: [sec]
+  filings: [sec]
+  insiders: [sec]
+  macro_series: [bls, fred, fred_csv]
+  news: [alpaca, yahoo, gdelt, sec, fed_rss]
+profiles:
+  legacy: {}
+  technical_enriched: {domains: [technical]}
+  fundamental_enriched: {domains: [fundamental]}
+  macro_enriched: {domains: [macro]}
+  news_enriched: {domains: [news]}
+  multi_source_full: {domains: [technical, fundamental, macro, news]}

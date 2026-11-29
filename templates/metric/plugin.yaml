@@ -1,0 +1,11 @@
+# Template for a metric over evaluated forecasts. Copy to plugins/metrics/<id>/. Must respect min_n.
+id: my_metric
+kind: metric
+version: 1.0.0
+name: My metric
+description: Mean absolute % error of P50 vs the actual price (example only).
+enabled: false
+inputs: [forecasts]            # rows with at least p50 and actual_price
+unit: "%"
+higher_is_better: false
+min_n: 30                      # below this the result is labelled "insufficient data"

@@ -1,0 +1,135 @@
+{
+  "viewport": [
+    1920,
+    1080
+  ],
+  "scale": 2,
+  "screenshots": [
+    {
+      "file": "screenshots/overview/dashboard.png",
+      "evidence": "Recorded workspace",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/overview/discovery.png",
+      "evidence": "Curated discovery in recorded workspace",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/overview/watchlist.png",
+      "evidence": "Recorded watchlist",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/overview/nvda.png",
+      "evidence": "Recorded Yahoo canonical bars",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/overview/btc-usd.png",
+      "evidence": "Recorded cryptocurrency market",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/overview/gold-futures.png",
+      "evidence": "Recorded gold futures market",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/technicals/nvda-bollinger.png",
+      "evidence": "Recorded bars; locally calculated Bollinger bands",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/technicals/pam-ads.png",
+      "evidence": "Archived Yahoo evidence replay; NYSE ADS",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/fundamentals/aapl-reported.png",
+      "evidence": "Original filing figures loaded through a recorded adapter",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/fundamentals/pam-reported.png",
+      "evidence": "Original filing figures loaded through a recorded adapter",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/macro/gold-real-yields.png",
+      "evidence": "Recorded FRED observations",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/news/pam-event-timeline.png",
+      "evidence": "Archived Alpaca and Federal Reserve event evidence replay",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/evidence/provider-inventory.png",
+      "evidence": "Offline provider inventory",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/research/configuration.png",
+      "evidence": "Available profiles",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/research/analysis-in-progress.png",
+      "evidence": "Offline fake-provider analysis",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/agents/tool-activity.png",
+      "evidence": "Offline fake-provider execution with real tool events",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/evidence/fixture-citations.png",
+      "evidence": "Offline citation resolution",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/research/pam-archived-report.png",
+      "evidence": "Original user-supplied live Gemini run, before this upgrade",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/research/report-export.png",
+      "evidence": "Export control for the archived live report",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/agents/pam-analyst-findings.png",
+      "evidence": "Original Gemini analyst findings",
+      "full_page": false
+    },
+    {
+      "file": "screenshots/agents/pam-debate-and-judge.png",
+      "evidence": "Original Gemini Bull, Bear and Judge outputs",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/forecasts/pam-monte-carlo-and-baselines.png",
+      "evidence": "Saved live-run Monte Carlo fan and baseline forecasts",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/evidence/pam-live-provenance.png",
+      "evidence": "Archived provider observations and recorded gaps",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/research/pam-model-usage.png",
+      "evidence": "Original Gemini usage and tracked cost",
+      "full_page": true
+    },
+    {
+      "file": "screenshots/research/history.png",
+      "evidence": "Research history with separate fixture and archived runs",
+      "full_page": false
+    }
+  ],
+  "browser_errors": []
+}

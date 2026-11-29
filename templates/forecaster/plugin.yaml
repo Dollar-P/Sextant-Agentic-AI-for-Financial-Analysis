@@ -1,0 +1,13 @@
+# Template for a forecaster. Copy to plugins/forecasters/<id>/ (folder name = id). Returns a Forecast.
+id: my_forecaster
+kind: forecaster
+version: 1.0.0
+name: My forecaster
+description: Zero-drift log-normal band from the run's sigma (example only).
+enabled: false
+inputs: [context]              # context: price_now, sigma_per_step, steps, step_label (+ bars if declared)
+modes: [swing, scalp]
+params_schema:
+  type: object
+  properties:
+    z: {type: number, default: 1.2815515655446004, description: "z of the P10/P90 band"}

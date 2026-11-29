@@ -1,0 +1,49 @@
+.lab-page { margin-top: 0; min-width: 0; }
+.lab-header > div { padding-block: 0 13px; }
+.lab-header h1 { margin: 2px 0 5px; font-size: var(--text-title); line-height: 1.2; letter-spacing: -.035em; }
+.lab-header p { margin: 0; }
+.lab-header .workspace-tabs { padding-block: 0; }
+.lab-switch { display: flex; gap: 8px; margin: 16px 0 0; }
+.lab-page :is(button, input:not([type="radio"]), select) { min-height: 36px; }
+.lab-page button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.lab-filters { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); margin: 15px 0 18px; align-items: end; }
+.lab-filters label { display: grid; gap: 3px; color: var(--dim); font-size: .83rem; min-width: 0; }
+.lab-filters :is(input, select) { width: 100%; min-width: 0; font-size: .86rem; }
+.lab-scope { margin-block: 14px; font-size: .9rem; }
+.lab-page .report-table { margin: 0; min-width: 565px; }
+.lab-page .table-scroll { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.lab-page .report-table td { overflow-wrap: anywhere; }
+.lab-page .report-table tbody tr:last-child > * { border-bottom: 0; }
+.lab-section { margin-block: 16px 22px; }
+.lab-section :is(h2, h3, h4) small { display: block; color: var(--dim); font-weight: 400; }
+.lab-summary { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 12px; gap: 12px; }
+.lab-summary dt { color: var(--dim); font-size: .81rem; }
+.lab-summary dd { margin: 0; font-size: 1.3rem; font-weight: 650; }
+.lab-details { padding: 10px 12px; margin-block: 12px; }
+.lab-details > summary { color: var(--accent); font-weight: 550; }
+.lab-report-list { padding-left: 18px; }
+.lab-report-list small { display: block; color: var(--dim); }
+.lab-pagination { margin-top: 12px; }
+.tool-split { display: grid; grid-template-columns: minmax(180px, 225px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.tool-nav { display: grid; gap: 2px; padding: 0 4px 0 0; max-height: min(68vh, 680px); overflow: auto; min-width: 0; }
+.tool-nav button { display: block; text-align: left; border-color: transparent; padding: 8px; line-height: 1.24; }
+.tool-nav small, .tool-detail small { display: block; color: var(--dim); font-size: .75rem; }
+.tool-detail { padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.tool-detail-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 6px 14px; }
+.tool-detail-title h2 { font-size: 1.3rem; margin: 0; }
+.tool-detail-title > span { font-size: .82rem; color: var(--dim); }
+.tool-detail p { margin-block: 8px; }
+.tool-fields { margin: 0; }
+.tool-fields > div { padding-block: 6px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 8px; }
+.tool-fields dt { font-weight: 600; }
+.tool-fields dd { margin: 0; }
+.tool-fields dd p { margin: 0; }
+.pipeline-list { margin-block: 14px; padding-left: 25px; }
+.pipeline-list li { border-bottom: 1px solid var(--line); padding: 7px 0; }
+.pipeline-list h3 { margin: 0; }
+@media (max-width: 650px) {
+  .tool-split { grid-template-columns: minmax(0, 1fr); }
+  .tool-nav { display: flex; flex-wrap: nowrap; align-items: stretch; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; }
+  .tool-nav button { flex: 0 0 150px; min-height: 54px; }
+  .lab-summary { gap: 7px; }
+}

@@ -1,0 +1,15 @@
+# Template for a check: one report or one run → flags. Copy to plugins/checks/<id>/.
+id: my_check
+kind: check
+version: 1.0.0
+name: My check
+description: Flags a report with fewer key points than required (example only).
+enabled: false
+inputs: [reports]
+on_fail: flag                  # flag | retry | lower_confidence
+flags:
+  too_few_key_points: the report has fewer key points than min_points
+params_schema:
+  type: object
+  properties:
+    min_points: {type: integer, default: 3, minimum: 1}

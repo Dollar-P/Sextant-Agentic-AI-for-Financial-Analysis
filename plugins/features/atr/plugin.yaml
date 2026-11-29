@@ -1,0 +1,16 @@
+id: atr
+kind: feature
+version: 1.0.0
+name: Average true range
+description: Wilder ATR (ewm alpha 1/period of the true range) and ATR as % of the close.
+enabled: true
+inputs: ["bars:1d:400"]
+params_schema:
+  type: object
+  properties:
+    period: {type: integer, default: 14, minimum: 2}
+    recent: {type: integer, default: 100, minimum: 20, description: "how many ATR % values to return for labels"}
+outputs:
+  atr14: {description: "average true range over 14 bars, in price units", unit: price}
+  atr_pct: {description: "ATR14 as % of the last close (typical bar range)", unit: "%"}
+  atr_pct_recent: {description: "last N non-missing ATR % values, oldest first (input for signal_labels)", unit: "% list"}

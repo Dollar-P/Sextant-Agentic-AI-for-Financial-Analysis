@@ -1,0 +1,91 @@
+# Models, providers, thinking, search and prices — ported from Funny Oracle config.py
+# (PRICES, FALLBACK_PRICE, models_for, provider_for, MODEL_CUTOFFS, thinking levels).
+# Validated by core/config.py (P1). Prices are USD per 1M tokens (thinking billed as output); search USD per request.
+# Verify model ids and prices with the providers before real runs (P4).
+
+default_provider: gemini
+
+# Default model per role and mode, only for providers used in v1 (MIGRATION D9). One provider per run.
+# Roles: analyst (also news_researcher — D3), judge (also bull / bear debate turns — model only, see thinking.debate).
+providers:
+  gemini:
+    defaults:
+      swing: {analyst: gemini-3.5-flash-lite, judge: gemini-3.5-flash-lite}
+      scalp: {analyst: gemini-3.5-flash-lite, judge: gemini-3.5-flash-lite}
+  openai_compat:                 # LM Studio; ${LOCAL_MODEL} comes from .env
+    defaults:
+      swing: {analyst: "local:${LOCAL_MODEL}", judge: "local:${LOCAL_MODEL}"}
+    modes: [swing]               # refused for scalp (too slow for the horizon)
+  claude:
+    defaults: null               # selectable per run, but no defaults in v1: pick a model explicitly
+  mock:                          # deterministic, offline, free (core/llm/mock.py); --mock and all tests
+    defaults:
+      swing: {analyst: mock, judge: mock}
+      scalp: {analyst: mock, judge: mock}
+
+# Which provider an unknown model id belongs to (Funny Oracle provider_for). First matching prefix wins.
+provider_rules:
+  - {prefix: "mock", provider: mock}
+  - {prefix: "local:", provider: openai_compat}
+  - {prefix: "claude", provider: claude}
+  - {prefix: "", provider: gemini}
+
+thinking:                        # Gemini thinking_level / Claude effort
+  analyst: low
+  judge: medium
+  debate: low                    # bull / bear use the judge model with the analyst level (MIGRATION D2)
+
+search:
+  enabled: true                  # provider web search allowed (grounded / news_search modes)
+  claude_web_search_tool: web_search_20260209
+  claude_web_search_max_uses: 3
+
+concurrency:
+  cloud: 5                       # LLM_MAX_CONCURRENCY in Funny Oracle; local uses LOCAL_CONCURRENCY from .env
+
+reference_price_model: gemini-3.8-flash          # default estimates below are sized for this model
+default_estimate_usd: {swing: 0.20, scalp: 0.05} # replaced by observed average x 1.25 once runs exist
+fallback_price: {in: 4.00, out: 20.00, search: 0.014}   # unknown model: deliberately pessimistic
+
+# Price lookup is by exact id, then by longest key that is a prefix of the id (suffixed ids such as
+# gemini-3.8-flash-preview-11-2026, and every local:<id>). Price entries: first with until >= date wins.
+# cutoff: knowledge cutoff YYYY-MM-DD; null = unknown → every past date is contaminated.
+# MODEL_CUTOFFS='{"model": "YYYY-MM-DD"}' in .env overrides cutoffs; every override is logged and enters the
+# experiment config (MIGRATION D8).
+models:
+  gemini-3.5-flash-lite:
+    provider: gemini
+    prices: [{until: null, in: 0.30, out: 2.50, search: 0.014}]
+    cutoff: null
+  gemini-3.6-flash:
+    provider: gemini
+    prices:
+      - {until: 2026-12-31, in: 0.75, out: 3.75, search: 0.014}
+      - {until: null, in: 1.50, out: 7.50, search: 0.014}
+    cutoff: null
+  gemini-3.8-flash:
+    provider: gemini
+    prices:
+      - {until: 2026-12-31, in: 0.75, out: 3.75, search: 0.014}
+      - {until: null, in: 1.50, out: 7.50, search: 0.014}
+    cutoff: null
+  claude-haiku-5-5:
+    provider: claude
+    prices: [{until: null, in: 0.10, out: 0.50, search: 0.010}]
+    cutoff: null
+  claude-sonnet-5-5:
+    provider: claude
+    prices: [{until: null, in: 2.00, out: 10.00, search: 0.010}]
+    cutoff: null
+  claude-opus-5-5:
+    provider: claude
+    prices: [{until: null, in: 4.00, out: 20.00, search: 0.010}]
+    cutoff: null
+  mock:                          # no model at all: scripted, deterministic replies (core/llm/mock.py)
+    provider: mock
+    prices: [{until: null, in: 0.0, out: 0.0, search: 0.0}]
+    cutoff: null
+  "local:":                      # any LM Studio model (prefix match): free, usage still logged
+    provider: openai_compat
+    prices: [{until: null, in: 0.0, out: 0.0, search: 0.0}]
+    cutoff: null                 # use the base model's cutoff (Bonsai-27B → its Qwen base) when known

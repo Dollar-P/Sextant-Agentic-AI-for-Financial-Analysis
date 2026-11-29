@@ -1,0 +1,16 @@
+id: unverified_numbers
+kind: check
+version: 1.1.0
+name: Numbers not in any tool result
+description: "Flags a report that cites numbers which no tool result or injected feature of the run contains (the analyst prompt says every number must come from a tool)."
+enabled: true
+inputs: [reports, context]     # context.tool_texts: every tool envelope, injected feature and (1.1.0) the shared
+                               # news brief the agent saw
+on_fail: flag
+flags:
+  unverified_numbers: the key points or reasoning cite a number found in no tool result
+params_schema:
+  type: object
+  properties:
+    rel_tol: {type: number, default: 0.005, minimum: 0, description: "relative tolerance (rounding)"}
+    ignore_below: {type: number, default: 10, minimum: 0, description: "small integers (counts, periods) are ignored"}

@@ -1,0 +1,15 @@
+id: sma_trend
+kind: forecaster
+version: 1.0.0
+name: SMA trend baseline
+description: "Median log return = sign(SMA50 − SMA200) × tilt × σ_horizon (swing only)."
+enabled: true
+inputs: [context]              # price_now, sigma_per_step, steps, close
+modes: [swing]
+params_schema:                 # MIGRATION D1 — must equal config/settings.yaml baselines (test); never tuned
+  type: object
+  properties:
+    tilt: {type: number, default: 0.25, minimum: 0, maximum: 1, description: "fraction of horizon sigma"}
+    confidence: {type: number, default: 0.6, minimum: 0, maximum: 1}
+    fast: {type: integer, default: 50, minimum: 2}
+    slow: {type: integer, default: 200, minimum: 3}

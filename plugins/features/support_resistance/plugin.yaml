@@ -1,0 +1,18 @@
+id: support_resistance
+kind: feature
+version: 1.0.0
+name: Support and resistance
+description: Nearest swing-low supports below and swing-high resistances above the last close, with % distances.
+enabled: true
+inputs: ["bars:1d:400"]
+params_schema:
+  type: object
+  properties:
+    window: {type: integer, default: 5, minimum: 1, description: "bars each side of a swing point"}
+    lookback: {type: integer, default: 120, minimum: 10}
+    n: {type: integer, default: 3, minimum: 1}
+outputs:
+  support: {description: "up to 3 swing-low prices below the last close, nearest first (range low if none)", unit: price list}
+  resistance: {description: "up to 3 swing-high prices above the last close, nearest first (range high if none)", unit: price list}
+  pct_to_nearest_support: {description: "% from the last close down to the nearest support (negative)", unit: "%"}
+  pct_to_nearest_resistance: {description: "% from the last close up to the nearest resistance (positive)", unit: "%"}

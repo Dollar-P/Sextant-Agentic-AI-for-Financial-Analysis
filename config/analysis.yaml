@@ -1,0 +1,13 @@
+# The dedicated loopback launcher must also explicitly enable real execution.
+# Role model IDs come from the corresponding mode in config/models.yaml.
+profiles:
+  - id: local-swing
+    label: Local · Swing
+    provider: openai_compat
+    pipelines: [swing_default]
+    thinking_presets: [quick, deep]
+  - id: gemini-swing
+    label: Gemini · Swing
+    provider: gemini
+    pipelines: [swing_default]
+    stop_usd: 0.50

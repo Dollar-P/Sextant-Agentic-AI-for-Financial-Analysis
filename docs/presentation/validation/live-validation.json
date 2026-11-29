@@ -1,0 +1,565 @@
+{
+  "checked_at_utc": "2026-11-29T00:43:04.622622+00:00",
+  "budget_usd": 2.0,
+  "credential_present": true,
+  "gemini_model_list_status": 200,
+  "workspace_checks": [
+    {
+      "asset": "PAM",
+      "view": "overview",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "cboe",
+          "status": "provider_redirect",
+          "fetched": null,
+          "items": 0
+        }
+      ]
+    },
+    {
+      "asset": "PAM",
+      "view": "technical",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:15.339578+00:00",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "asset": "PAM",
+      "view": "fundamentals",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "sec",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:18.050700+00:00",
+          "items": 158
+        }
+      ]
+    },
+    {
+      "asset": "PAM",
+      "view": "news",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "alpaca",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:17.994581+00:00",
+          "items": 20
+        },
+        {
+          "provider": "fed_rss",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:32.567699+00:00",
+          "items": 7
+        },
+        {
+          "provider": "gdelt",
+          "status": "timeout",
+          "fetched": null,
+          "items": 0
+        },
+        {
+          "provider": "sec",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:32.151155+00:00",
+          "items": 30
+        },
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:16.865130+00:00",
+          "items": 10
+        }
+      ]
+    },
+    {
+      "asset": "AAPL",
+      "view": "overview",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "cboe",
+          "status": "provider_redirect",
+          "fetched": null,
+          "items": 0
+        }
+      ]
+    },
+    {
+      "asset": "AAPL",
+      "view": "technical",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:18.534989+00:00",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "asset": "AAPL",
+      "view": "fundamentals",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "sec",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:31.704642+00:00",
+          "items": 915
+        }
+      ]
+    },
+    {
+      "asset": "AAPL",
+      "view": "news",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "alpaca",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:28.441291+00:00",
+          "items": 20
+        },
+        {
+          "provider": "fed_rss",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:51.706489+00:00",
+          "items": 7
+        },
+        {
+          "provider": "gdelt",
+          "status": "timeout",
+          "fetched": null,
+          "items": 0
+        },
+        {
+          "provider": "sec",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:51.311776+00:00",
+          "items": 30
+        },
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:27.335456+00:00",
+          "items": 10
+        }
+      ]
+    },
+    {
+      "asset": "NVDA",
+      "view": "overview",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "cboe",
+          "status": "provider_redirect",
+          "fetched": null,
+          "items": 0
+        }
+      ]
+    },
+    {
+      "asset": "NVDA",
+      "view": "technical",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:32.234947+00:00",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "asset": "NVDA",
+      "view": "fundamentals",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "sec",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:58.089496+00:00",
+          "items": 491
+        }
+      ]
+    },
+    {
+      "asset": "NVDA",
+      "view": "news",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "alpaca",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:34.189655+00:00",
+          "items": 20
+        },
+        {
+          "provider": "fed_rss",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:57.703225+00:00",
+          "items": 7
+        },
+        {
+          "provider": "gdelt",
+          "status": "timeout",
+          "fetched": null,
+          "items": 0
+        },
+        {
+          "provider": "sec",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:57.533697+00:00",
+          "items": 30
+        },
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:32.986562+00:00",
+          "items": 10
+        }
+      ]
+    },
+    {
+      "asset": "BTC-USD",
+      "view": "technical",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:51.752170+00:00",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "asset": "BTC-USD",
+      "view": "fundamentals",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": []
+    },
+    {
+      "asset": "BTC-USD",
+      "view": "macro",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "bls",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:58.882108+00:00",
+          "items": 2
+        },
+        {
+          "provider": "fred",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:59.801358+00:00",
+          "items": 34
+        }
+      ]
+    },
+    {
+      "asset": "GC=F",
+      "view": "technical",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "yahoo",
+          "status": "ok",
+          "fetched": "2026-11-29T00:43:57.747819+00:00",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "asset": "GC=F",
+      "view": "fundamentals",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": []
+    },
+    {
+      "asset": "GC=F",
+      "view": "macro",
+      "http_status": 200,
+      "data_mode": "live",
+      "providers": [
+        {
+          "provider": "bls",
+          "status": "ok",
+          "fetched": "2026-11-29T00:44:02.025740+00:00",
+          "items": 2
+        },
+        {
+          "provider": "fred",
+          "status": "ok",
+          "fetched": "2026-11-29T00:44:03.295359+00:00",
+          "items": 35
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "ticker": "PAM",
+      "preview_status": 200,
+      "models": {
+        "analyst": "gemini-3.5-flash-lite",
+        "judge": "gemini-3.5-flash-lite"
+      },
+      "estimated_usd": 0.4205,
+      "budget_ok": true,
+      "admission_status": 202,
+      "run_id": "5783802d4f314333b5e0c4c091c09c55",
+      "state": "completed",
+      "billing_uncertain": false,
+      "tracked_usd": 0.0316396,
+      "requests": 15,
+      "report_saved": true,
+      "telemetry": {
+        "measured_requests": 15,
+        "repairs": 1,
+        "probes": 0,
+        "input_tokens": 52007,
+        "output_tokens": 4347,
+        "thinking_tokens": 2068,
+        "request_ms": 25218.73810001125,
+        "cached_input_tokens": 2017,
+        "cache_reports": 1,
+        "search_enabled_requests": 0,
+        "reported_search_queries": 0,
+        "returned_sources": 0
+      },
+      "news_state": {
+        "state": "completed",
+        "reason": null,
+        "model": "gemini-3.5-flash-lite",
+        "trace": [],
+        "citations": {
+          "resolved": [
+            {
+              "id": "ev-3e17076ebc58bf5b",
+              "via": "shared",
+              "domain": "news",
+              "snapshot_id": 5
+            },
+            {
+              "id": "ev-64b6b95355a3447d",
+              "via": "shared",
+              "domain": "news",
+              "snapshot_id": 5
+            }
+          ],
+          "unresolved": [],
+          "uncited_key_points": 0,
+          "key_points": 2,
+          "available_ids": 2
+        }
+      },
+      "research_data": {
+        "profile": "multi_source_full",
+        "domains": {
+          "technical": {
+            "shared_items": 1,
+            "snapshot": 4,
+            "unavailable": {
+              "stooq": "provider_access_restricted",
+              "cboe": "provider_redirect"
+            },
+            "tool_calls": 1,
+            "tool_bytes": 1304,
+            "tool_latency_ms": 2481.8
+          },
+          "fundamental": {
+            "shared_items": 4,
+            "snapshot": 2,
+            "unavailable": {},
+            "tool_calls": 1,
+            "tool_bytes": 682,
+            "tool_latency_ms": 1559.7
+          },
+          "macro": {
+            "shared_items": 4,
+            "snapshot": 3,
+            "unavailable": {},
+            "tool_calls": 1,
+            "tool_bytes": 954,
+            "tool_latency_ms": 2422.3
+          },
+          "news": {
+            "shared_items": 2,
+            "snapshot": 5,
+            "unavailable": {
+              "gdelt": "timeout"
+            },
+            "tool_calls": 1,
+            "tool_bytes": 1997,
+            "tool_latency_ms": 15958.2
+          }
+        },
+        "shared_context_bytes": 3146,
+        "citation_id_mentions": 15,
+        "resolved_citation_ids": 15,
+        "numeric_flags": 0,
+        "shared_preparation_calls": 4,
+        "enriched_agent_tool_calls": 0
+      },
+      "elapsed_s": 47.298
+    },
+    {
+      "ticker": "NVDA",
+      "preview_status": 200,
+      "models": {
+        "analyst": "gemini-3.5-flash-lite",
+        "judge": "gemini-3.5-flash-lite"
+      },
+      "estimated_usd": 0.4205,
+      "budget_ok": true,
+      "admission_status": 202,
+      "run_id": "9dc748d37205448c83e2cb0febd87b69",
+      "state": "completed",
+      "billing_uncertain": false,
+      "tracked_usd": 0.0359477,
+      "requests": 18,
+      "report_saved": true,
+      "telemetry": {
+        "measured_requests": 18,
+        "repairs": 0,
+        "probes": 0,
+        "input_tokens": 60009,
+        "output_tokens": 4263,
+        "thinking_tokens": 2915,
+        "request_ms": 27438.852399980533,
+        "cached_input_tokens": 6008,
+        "cache_reports": 3,
+        "search_enabled_requests": 0,
+        "reported_search_queries": 0,
+        "returned_sources": 0
+      },
+      "news_state": {
+        "state": "completed",
+        "reason": null,
+        "model": "gemini-3.5-flash-lite",
+        "trace": [
+          {
+            "tool": "get_event_timeline",
+            "args": {
+              "ticker": "NVDA"
+            },
+            "latency_ms": 12849.1,
+            "result_bytes": 1877,
+            "error": null,
+            "snapshot_id": 20,
+            "evidence_id": "ev-81a737ff87119c0c"
+          }
+        ],
+        "citations": {
+          "resolved": [
+            {
+              "id": "ev-622ed88a47d41d30",
+              "via": "tool",
+              "tool": "get_event_timeline",
+              "snapshot_id": 20
+            },
+            {
+              "id": "ev-c66d0cb9fc839ab0",
+              "via": "tool",
+              "tool": "get_event_timeline",
+              "snapshot_id": 20
+            },
+            {
+              "id": "ev-e508018cda6fb564",
+              "via": "tool",
+              "tool": "get_event_timeline",
+              "snapshot_id": 20
+            }
+          ],
+          "unresolved": [],
+          "uncited_key_points": 0,
+          "key_points": 2,
+          "available_ids": 4
+        }
+      },
+      "research_data": {
+        "profile": "multi_source_full",
+        "domains": {
+          "technical": {
+            "shared_items": 1,
+            "snapshot": 17,
+            "unavailable": {
+              "stooq": "provider_access_restricted",
+              "cboe": "provider_redirect"
+            },
+            "tool_calls": 1,
+            "tool_bytes": 1320,
+            "tool_latency_ms": 2482.4
+          },
+          "fundamental": {
+            "shared_items": 4,
+            "snapshot": 16,
+            "unavailable": {},
+            "tool_calls": 1,
+            "tool_bytes": 683,
+            "tool_latency_ms": 2127.7
+          },
+          "macro": {
+            "shared_items": 4,
+            "snapshot": 15,
+            "unavailable": {},
+            "tool_calls": 1,
+            "tool_bytes": 955,
+            "tool_latency_ms": 127.5
+          },
+          "news": {
+            "shared_items": 1,
+            "snapshot": 18,
+            "unavailable": {
+              "gdelt": "timeout"
+            },
+            "tool_calls": 2,
+            "tool_bytes": 3754,
+            "tool_latency_ms": 28334.7
+          }
+        },
+        "shared_context_bytes": 2943,
+        "citation_id_mentions": 11,
+        "resolved_citation_ids": 9,
+        "numeric_flags": 0,
+        "shared_preparation_calls": 4,
+        "enriched_agent_tool_calls": 1
+      },
+      "elapsed_s": 57.852
+    }
+  ],
+  "tracked_total_usd": 0.06758729999999999,
+  "inference_requests": 33,
+  "status": "finished_with_receipts"
+}

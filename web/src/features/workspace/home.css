@@ -1,0 +1,113 @@
+.home-page { display: grid; gap: 26px; min-width: 0; }
+.home-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(230px, .8fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 68px);
+  padding: clamp(26px, 3.5vw, 52px);
+  border-radius: 22px;
+  color: #f6fff8;
+  background: radial-gradient(ellipse at 79% 0, #245d4b 0, transparent 66%), linear-gradient(115deg, #153f33, #102b23);
+}
+.home-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 32%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(ellipse at 82% 112%, transparent 0 39px, #b3e8cc18 40px 41px, transparent 42px 58px),
+    repeating-linear-gradient(90deg, transparent 0 47px, #b3e8cc14 48px, transparent 49px 62px);
+  mask-image: linear-gradient(90deg, transparent, black 42%);
+}
+.home-intro h1 {
+  max-width: 14ch;
+  margin: 0 0 14px;
+  font-size: clamp(2.1rem, 4vw, 3.8rem);
+  font-weight: 780;
+  letter-spacing: -.062em;
+  line-height: 1.05;
+}
+.home-intro-content p { max-width: 48ch; margin: 0; color: #c2dcd0; font-size: .93rem; }
+.home-actions { margin-top: 24px; }
+.home-actions .product-primary {
+  background: #c9f4a8;
+  border-color: #c9f4a8;
+  color: #163428;
+}
+.home-actions .hero-search {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding-inline: 14px;
+  border: 1px solid #8dc7ad68;
+  border-radius: 9px;
+  background: #ffffff0b;
+  color: #f0fbf4;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.home-actions .hero-search:hover { background: #ffffff1c; }
+.home-intro :focus-visible { outline-color: #c9f4a8; }
+.hero-quick { min-width: 0; padding: 14px 16px; border: 1px solid #9ad5b53d; border-radius: 14px; background: #122e26bc; }
+.hero-quick h2 { margin: 0 0 8px; font-size: 1rem; }
+.hero-quick ul { list-style: none; padding: 0; margin: 0; }
+.hero-quick li + li { border-top: 1px solid #b3e8cc27; }
+.hero-quick a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; min-height: 42px; padding-inline: 5px; text-decoration: none; font-size: .8rem; }
+.hero-quick a:hover { background: #ffffff13; border-radius: 6px; }
+.hero-quick a span { color: #bfd9cd; overflow-wrap: anywhere; }
+.hero-quick a svg { color: #c9f4a8; }
+.market-overview .product-section-title { align-items: end; }
+.market-overview h2, .home-grid .product-section-title h2 { font-size: 1.2rem; letter-spacing: -.03em; }
+.market-quotes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.market-quote { padding: 16px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.quote-identity { display: flex; align-items: center; gap: 10px; }
+.quote-identity > div { min-width: 0; flex: 1; }
+.quote-identity a { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--fg); line-height: 1.3; text-decoration: none; }
+.quote-identity a:hover { color: var(--accent); text-decoration: underline; }
+.quote-identity a svg { flex: 0 0 auto; color: var(--dim); }
+.quote-identity > div > span { color: var(--dim); font-size: .75rem; }
+.quote-mark { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); font-weight: 760; flex-shrink: 0; }
+.quote-mark.crypto { background: #f6ead9; color: #854721; font-size: 1.23rem; }
+.quote-mark.commodity { background: #f3efd4; color: #696021; }
+:root[data-theme="dark"] .quote-mark.crypto { background: #4b3526; color: #ffd4a1; }
+:root[data-theme="dark"] .quote-mark.commodity { background: #46402a; color: #f1df8a; }
+.quote-reading { min-height: 66px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(50px, 1fr); gap: 6px; align-items: center; margin-block: 10px; }
+.quote-price { min-width: 0; align-self: center; font-size: .7rem; }
+.quote-price > strong { font-family: var(--heading); font-size: clamp(1.13rem, 1.85vw, 1.7rem); font-weight: 800; letter-spacing: -.05em; line-height: 1.2; overflow-wrap: anywhere; }
+.quote-price > span { margin-left: 4px; color: var(--dim); }
+.quote-price > small { display: block; font-size: .69rem; color: var(--dim); margin-top: 3px; }
+.quote-price .price-change.positive { color: var(--positive); }
+.quote-price .price-change.negative { color: var(--negative); }
+.quote-price .price-change { font-weight: 670; white-space: nowrap; }
+.sparkline { width: 100%; height: 48px; color: var(--accent); }
+.sparkline polyline { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.quote-source { display: flex; flex-wrap: wrap; gap: 2px 10px; justify-content: space-between; color: var(--dim); font-size: .68rem; border-top: 1px solid var(--line); padding-top: 9px; }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); align-items: start; gap: 18px; }
+.home-column { min-width: 0; display: grid; gap: 18px; }
+.home-column .product-empty { border: 0; }
+.recent-reports .product-list li:first-child { border-top: 0; }
+.recent-reports .product-row-forecast { margin-left: auto; }
+@media (max-width: 1120px) {
+  .quote-kind { display: none; }
+  .quote-source { display: grid; }
+}
+@media (max-width: 720px) {
+  .home-page { gap: 22px; }
+  .home-intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .hero-quick { padding: 9px 13px; }
+  .hero-quick a { min-height: 40px; }
+  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .home-column { gap: 14px; }
+  .market-quotes { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .market-quote { padding: 12px; display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3px 9px; }
+  .quote-kind { display: inline; }
+  .quote-reading { margin: 0; min-height: 44px; grid-template-columns: 1fr; text-align: right; }
+  .sparkline { display: none; }
+  .quote-source { grid-column: 1 / -1; display: flex; padding-top: 6px; margin-top: 4px; }
+}

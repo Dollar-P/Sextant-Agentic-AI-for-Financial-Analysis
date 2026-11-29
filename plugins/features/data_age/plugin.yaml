@@ -1,0 +1,11 @@
+id: data_age
+kind: feature
+version: 1.0.0
+name: Data age vs horizon
+description: "Age of each tool result's newest data point and whether it is older than the forecast horizon — replaces 'if the data is older than the horizon, say so' date arithmetic in the analyst prompt (MIGRATION D4)."
+enabled: true
+inputs: [context]              # context.now, context.horizon_minutes, context.as_of: {tool: ISO datetime}
+outputs:
+  age_hours: {description: "hours between each tool's newest data point and now, by tool", unit: hours}
+  freshness: {description: "fresh | stale_vs_horizon per tool (stale = older than the horizon)", unit: label}
+  any_stale: {description: "true if any tool result is older than the horizon", unit: boolean}

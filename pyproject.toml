@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sextant"
+version = "0.1.0"
+description = "Analyse an asset, forecast a price range, and measure every forecast against baselines. Not financial advice."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.8",
+    "pyyaml>=6",
+    "jsonschema>=4.22",
+    "numpy>=2.0",
+    "pandas>=2.2,<3",                # Funny Oracle was tested on pandas 2.x (compute_all byte-equality)
+    "pandas_market_calendars>=5.0",   # NYSE sessions (core/calendar.py)
+    "python-dotenv>=1.0",
+    "yfinance>=1.0",
+    "httpx>=0.27",
+    "trafilatura>=2.0",             # fetch_url
+    "mcp>=2.3,<3",                   # 2.x API: mcp.server.mcpserver.MCPServer
+    "google-genai>=1.0",             # Gemini provider
+]
+
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+claude = ["anthropic>=2.0"]       # optional Claude provider (no v1 defaults, D9)
+market = ["ccxt>=4,<5"]          # optional Coinbase spot adapter
+api = ["fastapi>=0.115", "uvicorn>=0.30", "sse-starlette>=2.0"]   # P5 API (also needs httpx for tests)
+
+[tool.setuptools]
+packages = ["core", "core.data", "core.llm", "core.llm.providers", "core.stages", "mcp_server", "evaluation", "api", "api.routes"]
+
+[tool.pytest.ini_options]
+# plugin and template tests live next to their code; importlib mode allows equal test file names
+testpaths = ["tests", "plugins", "templates", "api/tests"]
+addopts = "--import-mode=importlib -m 'not live'"
+markers = [
+    "live: hits the network or a real LLM (run with -m live)",
+]

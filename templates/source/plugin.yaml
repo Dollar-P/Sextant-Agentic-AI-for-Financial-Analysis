@@ -1,0 +1,22 @@
+# Template for a data source exposed as an MCP tool. Copy to plugins/sources/<tool_name>/ (folder name = id).
+id: get_something
+kind: source
+version: 1.0.0
+name: Something
+description: What the tool returns, in one line (agents see this).
+enabled: false
+tool_name: get_something
+input_schema:                 # what the agent may pass; validated by core before run()
+  type: object
+  properties:
+    ticker: {type: string}
+  required: [ticker]
+params_schema:                # plugin settings (not agent-controlled); every property needs a default
+  type: object
+  properties:
+    limit: {type: integer, default: 20, minimum: 1}
+asset_types: [stock, crypto, gold]
+cache_ttl_s: 900
+point_in_time: false          # true only if the data can be truncated to a past date
+payload_max_bytes: 2048       # core trims to this minus tools.envelope_margin_bytes
+requires_env: []              # e.g. [FRED_API_KEY]; shown as present/missing, never the value

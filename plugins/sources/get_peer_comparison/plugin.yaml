@@ -1,0 +1,19 @@
+id: get_peer_comparison
+kind: source
+version: 1.0.0
+name: peer comparison
+description: Annual SEC margins for curated comparison issuers with each issuer's own fiscal period.
+tool_name: get_peer_comparison
+asset_types: [stock]
+data_domain: fundamental
+data_capability: statements
+cache_ttl_s: 900
+point_in_time: true
+input_schema:
+  type: object
+  required: [ticker]
+  additionalProperties: false
+  properties:
+    ticker: {type: string, minLength: 1, maxLength: 16}
+    offset: {type: integer, minimum: 0, maximum: 200, default: 0}
+    limit: {type: integer, minimum: 1, maximum: 10, default: 8}

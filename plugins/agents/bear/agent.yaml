@@ -1,0 +1,12 @@
+id: bear
+kind: agent
+version: 1.2.0
+name: Bear
+description: Rebuts the bull's opening and makes the bearish case from the reports.
+role: bear
+template: bear@v2
+research_template: bear@v3
+output: debate
+model_role: judge
+thinking: debate
+max_turns: 1

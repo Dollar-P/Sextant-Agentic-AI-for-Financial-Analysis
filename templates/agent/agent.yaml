@@ -1,0 +1,21 @@
+# Template for a declarative analyst. Copy to plugins/agents/<id>/ (folder name = id) and edit.
+id: my_agent
+kind: agent
+version: 1.0.0
+name: My analyst
+display_name: My analyst       # shown in the UI (e.g. psychology shows "Sentiment")
+description: One line on the angle this analyst covers.
+enabled: false
+role: my angle                 # fills {role} in prompts/templates/analyst
+template: analyst@v1
+focus: v1                      # focus/v1.md with ## stock / ## crypto / ## gold
+model_role: analyst            # analyst | judge (config/models.yaml)
+thinking: null                 # null = models.yaml thinking for the role; or none | minimal | low | medium | high
+tools:                         # per asset type; "*" = default for the others
+  "*": [get_price_history, get_indicators]
+uses_search: false
+uses_news_brief: false
+methods: []
+max_turns: 8                   # pipeline analysts.max_turns overrides per mode; LOCAL_MAX_TURNS for local runs
+output_extras: null            # optional JSON Schema, e.g. {type: object, properties: {fair_value: {type: number}}}
+checks: [score_direction_consistency, unverified_numbers]

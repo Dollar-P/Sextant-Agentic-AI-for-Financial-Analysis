@@ -1,0 +1,12 @@
+id: bull
+kind: agent
+version: 1.2.0
+name: Bull
+description: Opens the debate with the strongest honest bullish case from the reports, then gives a short final reply.
+role: bull
+template: bull@v2               # the reply turn uses bull_reply@v2 (pipelines/*.yaml debate.turns)
+research_template: bull@v3
+output: debate
+model_role: judge               # judge model, analyst thinking level (MIGRATION D2)
+thinking: debate
+max_turns: 1

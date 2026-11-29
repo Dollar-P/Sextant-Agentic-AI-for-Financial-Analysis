@@ -1,0 +1,18 @@
+id: get_news
+kind: source
+version: 1.1.0
+name: News headlines
+description: "News headlines, publishers, dates and links. Issuer matches from ticker tags or headline names appear first. Other articles are marked as market context."
+enabled: true
+tool_name: get_news
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    ticker: {type: string, minLength: 1}
+    limit: {type: integer, default: 6, description: "1–10 (clamped)"}
+  required: [ticker]
+asset_types: [stock, crypto, gold]
+cache_ttl_s: 900
+point_in_time: false
+payload_max_bytes: 2048

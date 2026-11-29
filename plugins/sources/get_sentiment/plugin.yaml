@@ -1,0 +1,22 @@
+id: get_sentiment
+kind: source
+version: 1.0.0
+name: Market sentiment
+description: "Market sentiment: VIX, Crypto Fear & Greed (crypto), distance from 52-week high, and momentum proxies (1M / 3M returns, vs SMA50)."
+enabled: true
+tool_name: get_sentiment
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    asset_type: {type: string, description: "stock | crypto | gold"}
+    ticker: {type: [string, "null"], default: null, description: "optional; defaults to a proxy (SPY / BTC-USD / GC=F)"}
+  required: [asset_type]
+params_schema:
+  type: object
+  properties:
+    proxies: {type: object, default: {stock: SPY, crypto: BTC-USD, gold: GC=F}}
+asset_types: [stock, crypto, gold]
+cache_ttl_s: 900
+point_in_time: false
+payload_max_bytes: 2048

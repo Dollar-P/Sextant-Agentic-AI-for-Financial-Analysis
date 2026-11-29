@@ -1,0 +1,17 @@
+id: get_onchain_lite
+kind: source
+version: 1.0.0
+name: Crypto market structure
+description: "Crypto market structure from CoinGecko: market cap, rank, volume/mcap, dominance, distance from ATH, 7d/30d change, supply. coin: BTC-USD, BTC, or a CoinGecko id."
+enabled: true
+tool_name: get_onchain_lite
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    coin: {type: string, minLength: 1}
+  required: [coin]
+asset_types: [crypto]
+cache_ttl_s: 900
+point_in_time: false
+payload_max_bytes: 2048

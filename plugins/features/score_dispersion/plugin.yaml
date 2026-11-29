@@ -1,0 +1,17 @@
+id: score_dispersion
+kind: feature
+version: 1.0.0
+name: Analyst score dispersion
+description: "How much the analysts disagree — replaces 'lower confidence when analysts disagree strongly' judgement in the judge prompt (MIGRATION D4)."
+enabled: true
+inputs: [reports]
+params_schema:
+  type: object
+  properties:
+    split_range: {type: number, default: 0.6, minimum: 0, description: "max − min score at or above this with both signs = split"}
+outputs:
+  score_std: {description: "population standard deviation of the scores of agents that did not fail", unit: score}
+  score_range: {description: "max − min score", unit: score}
+  n_bullish: {description: "agents with score > 0", unit: count}
+  n_bearish: {description: "agents with score < 0", unit: count}
+  agreement: {description: "agree (all non-zero scores share a sign) | mixed | split (both signs and range ≥ 0.6) | n/a", unit: label}

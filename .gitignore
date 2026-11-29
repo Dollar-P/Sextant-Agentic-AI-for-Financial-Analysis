@@ -1,0 +1,44 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# data
+data/*.db
+data/*.db-*
+data/*.execution.lock
+data/*.before-analysis-v1-*.bak
+data/cache/
+
+# Private owner validation exports and review bundles
+/review/r3-validation/
+/review/r4/genuine-*.png
+/review/*.zip
+
+# node
+web/node_modules/
+web/dist/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# claude local settings
+.claude/settings.local.json
+data/smoke_local_llm.json
+
+# development copy of the DB (scripts/copy_dev_db.py)
+data/dev.db
+web/tsconfig.tsbuildinfo

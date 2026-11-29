@@ -1,0 +1,14 @@
+id: reliability
+kind: metric
+version: 1.0.0
+name: Reliability diagram
+description: "Per P(up) bin: mean predicted probability vs observed frequency of up moves (calibration curve)."
+enabled: true
+inputs: [forecasts]
+unit: bins
+higher_is_better: false
+min_n: 30
+params_schema:
+  type: object
+  properties:
+    bins: {type: integer, default: 10, minimum: 2}

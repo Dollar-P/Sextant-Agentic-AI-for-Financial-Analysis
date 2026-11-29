@@ -1,0 +1,28 @@
+id: signal_labels
+kind: feature
+version: 1.0.0
+name: Deterministic signal labels
+description: Labels computed in code from the indicator features; agents quote them and never re-derive them.
+enabled: true
+inputs: [feature:rsi, feature:macd, feature:sma, feature:bollinger, feature:atr, feature:volume_zscore, context]
+                               # outputs of those features arrive in context.features[<id>]; context.last = last close
+params_schema:                 # defaults = Funny Oracle mcp_server/indicators.py label_* thresholds
+  type: object
+  properties:
+    bollinger: {type: object, default: {upper: 1.0, near_upper: 0.8, near_lower: 0.2, lower: 0.0}}
+    rsi: {type: object, default: {overbought: 70, bullish: 55, neutral_low: 45, oversold: 30}}
+    macd_cross_lookback: {type: integer, default: 3, minimum: 1}
+    volume: {type: object, default: {very_high: 2, high: 1, low: -1}}
+    volatility: {type: object, default: {window: 100, min_points: 20, elevated: 1.3, compressed: 0.75}}
+outputs:
+  price_vs_bollinger: {description: "above_upper_band | near_upper_band | mid_band | near_lower_band | below_lower_band | n/a", unit: label}
+  rsi_zone: {description: "overbought (≥70) | bullish (≥55) | neutral | bearish | oversold (≤30) | n/a", unit: label}
+  macd_cross: {description: "bullish_cross | bearish_cross | none — histogram sign change within the last 3 bars", unit: label}
+  macd_cross_bars_ago: {description: "bars since that cross (0 = last bar), null if none", unit: bars}
+  macd_momentum: {description: "bullish_strengthening | bullish_fading | bearish_strengthening | bearish_fading | flat | n/a", unit: label}
+  trend_vs_sma20: {description: "above | below | at | n/a — last close vs SMA20", unit: label}
+  trend_vs_sma50: {description: "above | below | at | n/a — last close vs SMA50", unit: label}
+  trend_vs_sma200: {description: "above | below | at | n/a — last close vs SMA200", unit: label}
+  sma_regime: {description: "golden_cross_regime (SMA50 > SMA200) | death_cross_regime | n/a", unit: label}
+  volume_state: {description: "very_high (z ≥ 2) | high (z ≥ 1) | normal | low (z ≤ −1) | n/a", unit: label}
+  volatility_state: {description: "elevated | normal | compressed — ATR % vs its 100-bar median", unit: label}

@@ -1,0 +1,25 @@
+# The Funny Oracle orchestrator as a pipeline (scalp). Validated in P1 (core/config.py), run in P3.
+# Local models are refused for scalp. No news, no debate.
+id: scalp_default
+mode: scalp
+required_stages: [resolve_asset, budget_check, price_and_sigma, analysts, judge]
+stages:
+  - resolve_asset
+  - budget_check
+  - price_and_sigma: {lookback: 5d, horizon_scale: true}
+  - data_quality                    # flags only (MIGRATION D5)
+  - preload_evidence: {plugin: research_evidence}
+  - analysts:
+      agents: [technical, macro, psychology]
+      max_turns: 3
+      timeout_s: 60
+      weights:
+        stock:  {technical: 0.55, macro: 0.10, psychology: 0.35}
+        crypto: {technical: 0.55, macro: 0.10, psychology: 0.35}
+        gold:   {technical: 0.55, macro: 0.10, psychology: 0.35}
+  - aggregate: {algorithm: weighted_mean}
+  - judge: {max_adjustment: 0.2, max_turns: 1}
+  - forecast:
+      primary: monte_carlo_gbm
+      baselines: [random_walk, momentum]   # MIGRATION D1: scalp runs these two only
+  - record

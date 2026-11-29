@@ -1,0 +1,14 @@
+id: score_direction_consistency
+kind: check
+version: 1.0.0
+name: Score vs key-point directions
+description: "Flags a report whose score sign contradicts the majority of its ▲ / ▼ tagged key points (LOCAL_LLM.md: the model said 'consistent' for +0.7 with three bearish points)."
+enabled: true
+inputs: [reports]
+on_fail: flag
+flags:
+  score_contradicts_key_points: the score's sign disagrees with the majority of the ▲/▼ key points
+params_schema:
+  type: object
+  properties:
+    min_tagged: {type: integer, default: 2, minimum: 1, description: "need at least this many ▲/▼ points to judge"}

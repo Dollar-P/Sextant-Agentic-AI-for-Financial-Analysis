@@ -1,0 +1,10 @@
+id: ema
+kind: feature
+version: 1.0.0
+name: Exponential moving averages
+description: EMA12 and EMA26 of closes (span, adjust=False).
+enabled: true
+inputs: ["bars:1d:400"]
+outputs:
+  ema12: {description: "12-bar exponential moving average of closes", unit: price}
+  ema26: {description: "26-bar exponential moving average of closes", unit: price}

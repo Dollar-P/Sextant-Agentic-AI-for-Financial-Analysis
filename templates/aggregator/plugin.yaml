@@ -1,0 +1,8 @@
+# Template for an aggregator: agent reports → team score in [-1, 1]. Copy to plugins/aggregators/<id>/.
+id: my_aggregator
+kind: aggregator
+version: 1.0.0
+name: My aggregator
+description: Unweighted mean of the scores of agents that did not fail (example only).
+enabled: false
+inputs: [reports]

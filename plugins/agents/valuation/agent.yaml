@@ -1,0 +1,32 @@
+id: valuation
+kind: agent
+version: 1.5.0
+name: Valuation analyst
+display_name: Valuation
+description: Cheap or expensive — multiples and targets (stocks), on-chain-lite proxies (crypto), real yields and the dollar (gold).
+role: valuation
+template: analyst@v2
+research_template: analyst@v4
+focus: v4
+model_role: analyst
+tools:                          # Funny Oracle agents/valuation.py
+  stock: [get_fundamentals, get_price_history, get_indicators]
+  crypto: [get_onchain_lite, get_indicators, get_price_history]
+  gold: [get_macro, get_indicators, get_price_history]
+research_tools:
+  stock: [get_financial_statements, get_financial_ratios, get_valuation_metrics, get_peer_comparison]
+  crypto: [get_relative_strength]
+  gold: [get_macro_series, get_yield_curve]
+uses_search: false
+uses_news_brief: false
+methods: [graham]               # skipped while graham_number is disabled
+output_extras:                  # optional agent-specific output (validated; shown as key/value in the UI)
+  type: object
+  properties:
+    graham_fair_value: {type: [number, "null"], description: "graham_number.graham_number when the Graham method applies"}
+max_turns: 8
+checks: [score_direction_consistency, unverified_numbers]
+features:
+  stock: [pct_to_target, dcf_sanity, fundamentals_pct, graham_number, data_age]   # graham_number: off unless enabled
+  crypto: [mvrv_proxy, nvt_proxy, data_age]
+  gold: [real_yield_change, dxy_change, data_age]

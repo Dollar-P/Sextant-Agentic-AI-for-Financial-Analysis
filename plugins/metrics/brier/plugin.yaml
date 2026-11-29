@@ -1,0 +1,15 @@
+id: brier
+kind: metric
+version: 1.0.0
+name: Brier score
+description: "Mean (P(up) − outcome)² ; a coin flip scores 0.25. Block-bootstrap 95 % CI."
+enabled: true
+inputs: [forecasts]
+unit: score
+higher_is_better: false
+min_n: 30
+params_schema:
+  type: object
+  properties:
+    n_boot: {type: integer, default: 1000, minimum: 100, description: "config/settings.yaml evaluation.bootstrap_samples (D7)"}
+    seed: {type: integer, default: 2}

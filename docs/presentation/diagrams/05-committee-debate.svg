@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img">
+<title>Multi-agent committee and debate</title><desc>Specialized outputs feed one bounded directional score</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1724"/><stop offset="1" stop-color="#132739"/></linearGradient>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#75c9cf" stroke-width="1.7"/></marker></defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<text x="93" y="119" fill="#75c9cf" font-size="21" font-weight="700">SEXTANT  /  RESEARCH WORKSPACE</text>
+<text x="93" y="192" fill="#eef5fa" font-size="56" font-weight="700">Multi-agent committee and debate</text>
+<text x="95" y="247" fill="#b8c7d5" font-size="26" font-weight="400">Specialized outputs feed one bounded directional score</text>
+<path d="M94 278H1825" stroke="#46627a" stroke-width="2"/>
+<path d="M613 454H684" fill="none" stroke="#75c9cf" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M1219 454H1290" fill="none" stroke="#75c9cf" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M1559 573V656" fill="none" stroke="#75c9cf" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M1294 787H1222" fill="none" stroke="#75c9cf" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M688 787H616" fill="none" stroke="#75c9cf" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="92" y="338" width="512" height="228" rx="22" fill="#172d40" stroke="#41617a" stroke-width="2"/>
+<rect x="122" y="372" width="52" height="5" rx="3" fill="#75c9cf"/>
+<text x="122" y="420" fill="#eef5fa" font-size="31" font-weight="650">Asset and evidence</text>
+<text x="122" y="462" fill="#b8c7d5" font-size="23" font-weight="400">Choose asset-aware weights and show</text>
+<text x="122" y="491" fill="#b8c7d5" font-size="23" font-weight="400">relevant evidence by role</text>
+<text x="122" y="538" fill="#75c9cf" font-size="17" font-weight="600">RunContext • swing_default.yaml</text>
+<rect x="698" y="338" width="512" height="228" rx="22" fill="#172d40" stroke="#41617a" stroke-width="2"/>
+<rect x="728" y="372" width="52" height="5" rx="3" fill="#75c9cf"/>
+<text x="728" y="420" fill="#eef5fa" font-size="31" font-weight="650">Five analysts</text>
+<text x="728" y="462" fill="#b8c7d5" font-size="23" font-weight="400">Business, Technical, Valuation, Macro</text>
+<text x="728" y="491" fill="#b8c7d5" font-size="23" font-weight="400">and Psychology</text>
+<text x="728" y="538" fill="#75c9cf" font-size="17" font-weight="600">plugins/agents</text>
+<rect x="1304" y="338" width="512" height="228" rx="22" fill="#172d40" stroke="#41617a" stroke-width="2"/>
+<rect x="1334" y="372" width="52" height="5" rx="3" fill="#75c9cf"/>
+<text x="1334" y="420" fill="#eef5fa" font-size="31" font-weight="650">Weighted aggregation</text>
+<text x="1334" y="462" fill="#b8c7d5" font-size="23" font-weight="400">Combine confidence-weighted scores</text>
+<text x="1334" y="491" fill="#b8c7d5" font-size="23" font-weight="400">across successful analysts</text>
+<text x="1334" y="538" fill="#75c9cf" font-size="17" font-weight="600">weighted_mean</text>
+<rect x="1304" y="671" width="512" height="228" rx="22" fill="#172d40" stroke="#41617a" stroke-width="2"/>
+<rect x="1334" y="705" width="52" height="5" rx="3" fill="#75c9cf"/>
+<text x="1334" y="753" fill="#eef5fa" font-size="31" font-weight="650">Bull and Bear</text>
+<text x="1334" y="795" fill="#b8c7d5" font-size="23" font-weight="400">Present opposing mechanisms and answer</text>
+<text x="1334" y="824" fill="#b8c7d5" font-size="23" font-weight="400">the strongest counterpoint</text>
+<text x="1334" y="871" fill="#75c9cf" font-size="17" font-weight="600">bull → bear → bull reply</text>
+<rect x="698" y="671" width="512" height="228" rx="22" fill="#172d40" stroke="#41617a" stroke-width="2"/>
+<rect x="728" y="705" width="52" height="5" rx="3" fill="#75c9cf"/>
+<text x="728" y="753" fill="#eef5fa" font-size="31" font-weight="650">Judge</text>
+<text x="728" y="795" fill="#b8c7d5" font-size="23" font-weight="400">Review the committee and debate, then</text>
+<text x="728" y="824" fill="#b8c7d5" font-size="23" font-weight="400">clamp the adjustment</text>
+<text x="728" y="871" fill="#75c9cf" font-size="17" font-weight="600">VerdictOutput • judge stage</text>
+<rect x="92" y="671" width="512" height="228" rx="22" fill="#172d40" stroke="#41617a" stroke-width="2"/>
+<rect x="122" y="705" width="52" height="5" rx="3" fill="#75c9cf"/>
+<text x="122" y="753" fill="#eef5fa" font-size="31" font-weight="650">Final score</text>
+<text x="122" y="795" fill="#b8c7d5" font-size="23" font-weight="400">Pass the bounded score and confidence</text>
+<text x="122" y="824" fill="#b8c7d5" font-size="23" font-weight="400">into the saved research result</text>
+<text x="122" y="871" fill="#75c9cf" font-size="17" font-weight="600">s_final • forecast stage</text>
+<path d="M94 955H1825" stroke="#46627a" stroke-width="2"/>
+<text x="96" y="1007" fill="#75c9cf" font-size="19" font-weight="700">SEXTANT  /  IMPLEMENTED COMPONENTS</text>
+</g></svg>

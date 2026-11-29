@@ -1,0 +1,18 @@
+# MCP servers whose tools agents may use. The built-in server exposes every enabled source plugin.
+# "{python}" in a command is replaced by the running interpreter (sys.executable), never resolved from PATH.
+# cwd is relative to the repo root. env_passthrough: variables copied into the server's environment.
+servers:
+  - id: sextant-data
+    transport: stdio
+    command: ["{python}", -m, mcp_server.server]
+    cwd: .
+    read_timeout_s: 60
+    env_passthrough: [SEXTANT_DB]
+    enabled: true
+
+  # Example external server (disabled). Tools appear as "<id>:<tool>" and must be granted per agent.
+  - id: example-http
+    transport: http
+    url: http://localhost:8765/mcp
+    read_timeout_s: 60
+    enabled: false

@@ -1,0 +1,7 @@
+id: weighted_mean
+kind: aggregator
+version: 1.0.0
+name: Confidence-weighted mean
+description: "S_raw = Σ(wᵢ·scoreᵢ·confᵢ) / Σ(wᵢ·confᵢ) over agents present; absent (failed) agents are dropped and the weights renormalised."
+enabled: true
+inputs: [reports, context]     # context.weights: agent → weight for this asset type

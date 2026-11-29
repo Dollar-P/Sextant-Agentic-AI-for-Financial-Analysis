@@ -1,0 +1,14 @@
+id: hit_rate
+kind: metric
+version: 1.0.0
+name: Direction hit rate
+description: "Share of non-overlapping forecasts whose direction (P(up) > 0.5) matched the outcome; P(up) = 0.5 is no call. Wilson 95 % CI."
+enabled: true
+inputs: [forecasts]            # rows: prob_up, price_now, actual_price, ticker, created_at, target_time
+unit: fraction
+higher_is_better: true
+min_n: 30
+params_schema:
+  type: object
+  properties:
+    non_overlapping: {type: boolean, default: true}

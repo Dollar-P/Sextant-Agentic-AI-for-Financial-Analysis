@@ -1,0 +1,17 @@
+id: vix_zone
+kind: feature
+version: 1.0.0
+name: VIX zone
+description: "VIX level vs its 3-month average and a calm / normal / elevated / extreme label — replaces 'extremes are contrarian signals' judgement in the sentiment prompt (MIGRATION D4)."
+enabled: true
+inputs: ["source:get_sentiment"]
+params_schema:
+  type: object
+  properties:
+    calm: {type: number, default: 15}
+    elevated: {type: number, default: 20}
+    extreme: {type: number, default: 30}
+outputs:
+  vix: {description: "CBOE volatility index", unit: index}
+  vix_vs_3m_avg_pct: {description: "% above (+) or below (−) its 3-month average", unit: "%"}
+  vix_zone: {description: "calm (< 15) | normal (< 20) | elevated (< 30) | extreme (≥ 30) | n/a", unit: label}

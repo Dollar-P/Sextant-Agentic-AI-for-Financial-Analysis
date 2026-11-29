@@ -1,0 +1,14 @@
+id: momentum
+kind: forecaster
+version: 1.0.0
+name: Momentum baseline
+description: "Median log return = sign(lookback return) × tilt × σ_horizon. Lookback 63 bars (swing) or the horizon length (scalp)."
+enabled: true
+inputs: [context]              # price_now, sigma_per_step, steps, mode, close (closes up to the decision bar)
+modes: [swing, scalp]
+params_schema:                 # MIGRATION D1 — must equal config/settings.yaml baselines (test); never tuned
+  type: object
+  properties:
+    tilt: {type: number, default: 0.25, minimum: 0, maximum: 1, description: "fraction of horizon sigma"}
+    confidence: {type: number, default: 0.6, minimum: 0, maximum: 1}
+    lookback: {type: object, default: {swing: 63, scalp: horizon_steps}}

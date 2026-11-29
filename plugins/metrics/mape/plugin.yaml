@@ -1,0 +1,10 @@
+id: mape
+kind: metric
+version: 1.0.0
+name: MAPE of P50
+description: "Mean |P50 − actual| / actual (a fraction, 0.05 = 5 %)."
+enabled: true
+inputs: [forecasts]
+unit: fraction
+higher_is_better: false
+min_n: 30

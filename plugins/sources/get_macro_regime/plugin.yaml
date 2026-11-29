@@ -1,0 +1,20 @@
+id: get_macro_regime
+kind: source
+version: 1.0.0
+name: macro regime
+description: Inflation, labor, rates and credit evidence with deterministic changes.
+tool_name: get_macro_regime
+asset_types: [stock, crypto, gold]
+data_domain: macro
+data_capability: macro_series
+cache_ttl_s: 900
+point_in_time: true
+payload_max_bytes: 2048
+input_schema:
+  type: object
+  required: [ticker]
+  additionalProperties: false
+  properties:
+    ticker: {type: string, minLength: 1, maxLength: 16, description: Research asset symbol}
+    offset: {type: integer, minimum: 0, maximum: 200, default: 0, description: Offset from next_offset}
+    limit: {type: integer, minimum: 1, maximum: 10, default: 8, description: Maximum evidence items}

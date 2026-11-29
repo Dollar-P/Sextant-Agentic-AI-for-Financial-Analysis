@@ -1,0 +1,7 @@
+id: research_evidence
+kind: stage
+version: 1.1.0
+name: Shared research evidence
+description: Prepare bounded and cited evidence for active research domains before analyst execution.
+reads: [data_domains, ticker, asset_type, executor, as_of]
+writes: [shared_evidence, stage_snapshots]

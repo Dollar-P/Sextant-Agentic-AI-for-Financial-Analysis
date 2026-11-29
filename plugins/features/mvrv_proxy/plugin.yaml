@@ -1,0 +1,14 @@
+id: mvrv_proxy
+kind: feature
+version: 1.0.1
+name: MVRV proxy
+description: "Price / 200-week moving average (get_indicators on interval 1wk) — the crypto valuation prompt's MVRV proxy (MIGRATION D4)."
+enabled: true
+inputs: ["source:get_indicators?interval=1wk"]
+params_schema:
+  type: object
+  properties:
+    near_band: {type: number, default: 0.05, minimum: 0, description: "±5 % around 1.0 counts as near"}
+outputs:
+  mvrv_proxy_ratio: {description: "last weekly close / SMA200 of weekly closes (1.0 = at the 200-week average)", unit: x}
+  mvrv_proxy_label: {description: "below | near | above the 200-week average | n/a", unit: label}

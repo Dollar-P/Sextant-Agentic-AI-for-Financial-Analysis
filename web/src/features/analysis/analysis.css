@@ -1,0 +1,80 @@
+.research-workspace :is(button, a).analysis-primary {
+  background: var(--workspace-link); color: var(--accent-text); border: 1px solid var(--workspace-link);
+  border-radius: 9px; padding: 10px 16px; font-weight: 650; text-decoration: none; white-space: nowrap;
+}
+.research-workspace :is(button, a).analysis-primary:hover:not(:disabled) { background: var(--workspace-link); filter: brightness(.9); }
+.analysis-dialog {
+  color: var(--workspace-ink); background: var(--surface); border: 1px solid var(--workspace-border);
+  width: min(535px, calc(100vw - 30px)); max-height: calc(100dvh - 30px);
+  margin: auto; padding: 0; border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
+}
+.analysis-dialog form { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); padding: 24px; }
+.analysis-dialog-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere; margin-inline: -5px; padding-inline: 5px; }
+.analysis-dialog-body > p:first-child { margin-top: 0; }
+.analysis-dialog-heading, .analysis-approval, .analysis-dialog-actions { flex-shrink: 0; }
+.analysis-approval + .analysis-dialog-actions { margin-top: 0; }
+.analysis-dialog::backdrop { background: var(--backdrop); }
+.analysis-dialog-heading, .analysis-dialog-actions { display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; }
+.analysis-dialog-heading { margin-bottom: 14px; }
+.analysis-dialog-heading p, .analysis-dialog-heading h2 { margin: 0; }
+.analysis-dialog-heading h2 { font-size: 1.32rem; }
+.analysis-dialog-heading h2:focus { outline: none; }
+.analysis-symbol { margin: -9px 0 14px; }
+.analysis-dialog-actions { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--workspace-border); padding-top: 14px; margin-top: 15px; }
+.execution-fields, .analysis-metrics { display: grid; gap: 10px 15px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.execution-field { display: grid; gap: 4px; margin-bottom: 12px; font-weight: 630; }
+.execution-field select { width: 100%; font-weight: 400; }
+.execution-consent { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0; }
+.execution-consent input { margin-top: 4px; }
+.analysis-metrics { border-block: 1px solid var(--workspace-border); padding: 10px 0; }
+.analysis-metrics dt, .analysis-terms dt { color: var(--workspace-muted); font-size: 12px; }
+.analysis-metrics dd, .analysis-terms dd { margin: 0; }
+.analysis-metrics dd { font-size: 18px; font-weight: 700; }
+.analysis-terms > div { display: grid; grid-template-columns: minmax(110px, .75fr) 1.5fr; gap: 6px; margin: 5px 0; }
+.analysis-terms dd { overflow-wrap: anywhere; }
+.asset-research-aside { display: grid; gap: 12px; }
+.analysis-activity ul { list-style: none; padding: 0; margin: 0; }
+.analysis-activity li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--workspace-border); }
+.analysis-activity li:last-child { border-bottom: 0; }
+.analysis-activity .dim { display: block; font-size: 12px; }
+.execution-grid { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 3fr); align-items: start; gap: 12px; }
+.execution-status, .execution-review, .execution-details, .execution-timeline { grid-column: 1 / -1; }
+.execution-status { display: flex; gap: 6px 16px; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; }
+.execution-status h2, .execution-status p:last-child { margin-bottom: 0; }
+.execution-status-label { color: var(--workspace-link); font-weight: 650; margin: 0; }
+.execution-status-label[data-state="completed"] { color: var(--positive); }
+.execution-status-label:is([data-state="failed"], [data-state="interrupted"]) { color: var(--negative); }
+.execution-status-label[data-state="partial"] { color: var(--warn); }
+.workspace-panel .stage-timeline { display: flex; flex-wrap: wrap; list-style: none; gap: 7px; margin: 0; padding: 0; }
+.stage-timeline li, .stage-timeline li + li { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--dim); font-size: var(--text-small); }
+.stage-timeline i { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.stage-timeline [aria-current] { color: var(--accent); background: var(--accent-soft); font-weight: 650; }
+.stage-timeline [aria-current] i { background: currentColor; }
+.execution-status > .workspace-notice { flex: 1 0 100%; margin: 5px 0 0; }
+.execution-analysts .execution-analyst { display: flex; justify-content: space-between; gap: 6px; width: 100%; text-align: left; margin-bottom: 4px; }
+.execution-analyst[aria-pressed="true"] { color: var(--workspace-link); background: var(--panel-soft); font-weight: 650; }
+.execution-findings { min-width: 0; }
+.execution-review .workspace-notice { margin-top: 11px; }
+.execution-review .workspace-notice :last-child { margin-bottom: 0; }
+@media (max-width: 660px) {
+  .execution-grid { grid-template-columns: minmax(0, 1fr); }
+  .analysis-dialog form { padding: 15px; }
+}
+
+.analysis-setup-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(235px, 1fr); align-items: start; gap: 22px; max-width: 1020px; }
+.analysis-setup-main { display: grid; min-width: 0; gap: 14px; }
+.analysis-inline .analysis-dialog-body { overflow: visible; }
+.selected-asset, .selected-asset-identity { display: flex; align-items: center; gap: 12px; }
+.selected-asset { justify-content: space-between; flex-wrap: wrap; }
+.selected-asset h2, .selected-asset p { margin: 0; }
+.selected-asset p { color: var(--dim); font-size: var(--text-small); }
+.analysis-help p { color: var(--dim); margin: 0; }
+.analysis-help-links { display: grid; gap: 10px; margin-top: 18px; }
+.analysis-help-links a { display: flex; gap: 9px; align-items: center; color: var(--accent); font-weight: 600; font-size: var(--text-small); }
+.analysis-form select { min-height: 42px; }
+@media (max-width: 720px) {
+  .analysis-setup-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 480px) {
+  .execution-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

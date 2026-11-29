@@ -1,0 +1,39 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+.....................................................................
+[backtest timing] 4 baselines + 1000 random runs, 3y x 3 assets: 24.5 s (2467 quant_only decisions)
+... [ 35%]
+........................................................................ [ 47%]
+........................................................................ [ 59%]
+........................................................................ [ 71%]
+........................................................................ [ 83%]
+........................................................................ [ 95%]
+...........................                                              [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\exchange_calendars\exchange_calendar.py:67
+  D:\sextant\sextant-ui-refresh\sextant\.venv\Lib\site-packages\exchange_calendars\exchange_calendar.py:67: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    ONE_HOUR = pd.Timedelta("1h")
+
+.venv\Lib\site-packages\pandas_market_calendars\market_calendar.py:100: 11 warnings
+tests/core/test_calendar.py: 3 warnings
+tests/test_backtest.py: 3 warnings
+  D:\sextant\sextant-ui-refresh\sextant\.venv\Lib\site-packages\pandas_market_calendars\market_calendar.py:100: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    return pd.Timedelta(days=day_offset, hours=t.hour, minutes=t.minute, seconds=t.second)
+
+tests/core/test_stats.py: 8 warnings
+tests/test_evaluation.py: 4 warnings
+tests/test_pipeline.py: 3 warnings
+tests/test_pipeline_events.py: 1 warning
+  D:\sextant\sextant-ui-refresh\sextant\core\stats.py:175: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    lagged.index = lagged.index + pd.Timedelta(minutes=horizon_minutes)
+
+tests/test_evaluation.py::test_actual_from_bars
+  D:\sextant\sextant-ui-refresh\sextant\tests\test_evaluation.py:86: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    assert _actual_from_bars(df, (idx[-1] + pd.Timedelta(minutes=5)).to_pydatetime()) is None
+
+plugins/sources/fetch_url/tests/test_fetch_url.py::test_fetch_url_extracts_and_caps_text
+  D:\sextant\sextant-ui-refresh\sextant\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+603 passed, 36 warnings in 108.36s (0:01:48)

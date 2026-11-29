@@ -1,0 +1,18 @@
+id: web_search
+kind: source
+version: 1.0.0
+name: Web / news search
+description: "Search the web/news (for models without built-in search). Returns title, url, source, date, snippet. Prefer specific queries, e.g. \"NVIDIA earnings guidance November 2026\". Follow up with fetch_url on the 1-2 most relevant urls."
+enabled: true
+tool_name: web_search
+input_schema:
+  type: object
+  additionalProperties: false
+  properties:
+    query: {type: string}
+    limit: {type: integer, default: 6, description: "1–8 (clamped)"}
+  required: [query]
+asset_types: [stock, crypto, gold]
+cache_ttl_s: 2700
+point_in_time: false
+payload_max_bytes: 2048
